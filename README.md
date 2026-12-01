@@ -10,8 +10,11 @@ Silicon) to install the dependencies and run the experiment:
 
 ```sh
 python -m pip install -r requirements.txt
-python -m src.train_mlp --output docs/mlp_results.json
+python -m src.train_mlp
 ```
+
+Results are saved to `mlp_results.json` in the repository root by default. Pass `--output` to
+save them somewhere else.
 
 Useful flags: `--seeds 42 43 44` (training seeds), `--random-trials 20`
 (random-search configs), `--max-epochs`, `--patience`. For a quick check use
@@ -46,7 +49,7 @@ feature lists. Use the same file for fresh baseline and MLP results.
   seeds. Held-out metrics are reported as mean and standard deviation.
 - **Reference:** the JSON also holds the metrics of predicting the training mean,
   which any model must beat.
-- **Reproducibility:** `docs/mlp_results.json` stores seeds, every config, the
+- **Reproducibility:** `mlp_results.json` stores seeds, every config, the
   data hash, git commit, package versions, feature lists, per-epoch histories
   and metrics. Runs use deterministic algorithms and one CPU thread.
 
@@ -54,7 +57,7 @@ feature lists. Use the same file for fresh baseline and MLP results.
 
 Not yet recorded for the current runner. Run the command above and add the
 held-out log RMSE (mean ± std over seeds) for each model, next to the
-mean-predictor reference, from `docs/mlp_results.json`.
+mean-predictor reference, from `mlp_results.json`.
 
 ## Baseline models
 
