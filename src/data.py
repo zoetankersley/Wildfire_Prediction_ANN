@@ -45,6 +45,19 @@ GEOGRAPHY = [
 
 HUMAN = ["Population", "GAP_Prity", "EPL_MOBILE"]
 
+DISCOVERY_CONTEXT = ["DISCOVERY_DOY", "DISCOVERY_MONTH", "LATITUDE", "LONGITUDE"]
+DISCOVERY_STATION_COUNTS = [
+    "No_FireStation_5.0km", "No_FireStation_10.0km", "No_FireStation_20.0km",
+]
+
+RANKING_RAW_NUMERIC = [
+    *DISCOVERY_STATION_COUNTS,
+    "DISCOVERY_TIME", "rpms", "rpms_1km", "EVC", "EVH", "CheatGrass",
+    "ExoticAnnualGrass", "Medusahead", "PoaSecunda", "TRI", "TRI_1km",
+    "Aridity_index", "Annual_etr", "sph_Normal", "srad_Normal", "FRG", "th",
+]
+RANKING_RAW_CATEGORICAL = ["Mang_Type", "Des_Tp", "GAP_Sts", "OWNER_DESCR"]
+
 SPLIT_SEED = 42
 MODEL_NAMES = ("model1_weather", "model2_weather_veg", "model3_all")
 

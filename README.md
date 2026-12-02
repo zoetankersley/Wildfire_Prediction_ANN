@@ -2,6 +2,20 @@
 
 Yay!
 
+## Large-fire watch list
+
+In a daily replay of 2020 California fires, the watch list flagged around 12%
+of fires and caught about 31 of the 98 that eventually reached 1,000 acres.
+Location and season alone caught about 21. Random review at the same budget
+would be expected to catch about 11. See the
+[replay results](docs/large_fire_ranking_results.md) for the setup and its limits.
+
+Run with the audited parquet rebuilt using the current cleaning notebook.
+
+```sh
+OMP_NUM_THREADS=1 python -m src.rank_forward
+```
+
 ## MLP regression and feature ablation
 
 The MLP uses TensorFlow/Keras. From the repository root, use a Python
@@ -53,11 +67,10 @@ feature lists. Use the same file for fresh baseline and MLP results.
   data hash, git commit, package versions, feature lists, per-epoch histories
   and metrics. Runs use deterministic algorithms and one CPU thread.
 
-### Results
+### Regression results
 
-Not yet recorded for the current runner. Run the command above and add the
-held-out log RMSE (mean ± std over seeds) for each model, next to the
-mean-predictor reference, from `mlp_results.json`.
+The regression runner writes held-out log RMSE (mean ± std over seeds) for
+each model and the mean-predictor reference to `mlp_results.json`.
 
 ## Baseline models
 
