@@ -1,6 +1,6 @@
 # Data Dictionary: `clean_ca_2016_2020_audited.parquet`
 
-California wildfires discovered 2016–2020. **43,561 rows × 102 columns**, one row per source fire ID.
+California wildfires discovered 2016–2020. **43,561 rows**, one row per source fire ID. The original audited file has 102 columns. Rebuilding with the ranking fields produces 127 columns.
 
 - **Source:** FPA FOD-Attributes (Pourmohamad et al., 2024), filtered to California by [`notebooks/data_cleaning.ipynb`](../notebooks/data_cleaning.ipynb).
 - **Load with:** `from src.data import load; df = load()`
@@ -194,3 +194,22 @@ Columns without a suffix are at the ignition point (30 m cell). `_1km` columns a
   source IDs. The regional split keeps such records together.
 - `EVT_7299.0` covers 68.7% of fires. Confirm the code name for the source
   LANDFIRE product before interpreting its effect.
+
+## 6. Ranking experiment fields
+
+The cleaning notebook retains `FOD_ID` as a row key. The ranking runner only uses
+it to support source-data traceability and excludes it from the feature groups.
+
+| Fields | Description |
+|---|---|
+| `No_FireStation_5.0km`, `No_FireStation_10.0km`, `No_FireStation_20.0km` | Counts of nearby fire stations for three distance thresholds |
+| `DISCOVERY_TIME` | Source-reported discovery time, retained in its raw numeric representation |
+| `rpms`, `rpms_1km`, `TRI`, `TRI_1km` | Point and neighborhood landscape attributes |
+| `EVC`, `EVH`, `FRG` | Existing vegetation cover, existing vegetation height, and fire regime group |
+| `CheatGrass`, `ExoticAnnualGrass`, `Medusahead`, `PoaSecunda` | Grass cover attributes |
+| `Aridity_index`, `Annual_etr`, `sph_Normal`, `srad_Normal`, `th` | Source climate and water balance attributes |
+| `Mang_Type`, `Des_Tp`, `GAP_Sts` | Land management, designation, and protection status codes |
+| `OWNER_DESCR` | Owner or manager at the point of origin, with source reporting and missingness caveats |
+
+The source paper describes the attribute definitions and provenance.
+[FPA FOD-Attributes data paper](https://essd.copernicus.org/articles/16/3045/2024/)
