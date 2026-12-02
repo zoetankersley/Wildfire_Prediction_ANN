@@ -3,3 +3,5 @@ pandas
 pyarrow
 scikit-learn
 tensorflow>=2.16
+matplotlib
+scipy
