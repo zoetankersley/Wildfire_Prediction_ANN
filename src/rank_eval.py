@@ -4,6 +4,7 @@ import argparse
 import json
 import subprocess
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 import pandas as pd
@@ -11,7 +12,7 @@ import sklearn
 from scipy.stats import rankdata
 from sklearn.calibration import calibration_curve
 from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
@@ -25,6 +26,7 @@ from .data import (
     DATA_PATH, GROUP, RANKING_RAW_CATEGORICAL, RANKING_RAW_NUMERIC, TARGET,
     feature_sets, load_experiment,
 )
+from .models import linear_model, tree_model
 
 BUDGETS = (5, 10, 20)
 HIST_PARAMS = {
@@ -290,14 +292,11 @@ def model_factory(name, df, scheme, threshold, columns):
         "random": lambda seed, fold: RandomScores(np.random.SeedSequence([seed, fold])),
         "logistic": lambda seed, fold: make_pipeline(
             SimpleImputer(strategy="median"), StandardScaler(),
-            LogisticRegression(class_weight="balanced", max_iter=1000, random_state=seed),
+            linear_model(seed)["logistic"],
         ),
         "forest": lambda seed, fold: make_pipeline(
             SimpleImputer(strategy="median"),
-            RandomForestClassifier(
-                n_estimators=200, min_samples_leaf=5, class_weight="balanced",
-                random_state=seed, n_jobs=4,
-            ),
+            tree_model(seed)["random_forest"].set_params(n_jobs=4),
         ),
     }[name]
 
@@ -388,6 +387,7 @@ def main():
         tf.config.threading.set_inter_op_parallelism_threads(1)
         tf.config.experimental.enable_op_determinism()
 
+    git_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     full, parts, provenance = load_experiment(args.data)
     df = full.loc[full.index.isin(pd.concat(parts).index)]
     features = raw_feature_columns(df, feature_sets(df)["model3_all"], args.features)
@@ -437,7 +437,7 @@ def main():
     payload = {
         "data_sha256": provenance["data_sha256"],
         "rows": len(df),
-        "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+        "git_commit": git_commit,
         "versions": {"numpy": np.__version__, "pandas": pd.__version__, "scikit-learn": sklearn.__version__},
         "scheme": args.scheme,
         "calibration": "nested sigmoid" if args.calibrate else None,
@@ -463,7 +463,10 @@ def main():
             for col in ("OWNER_DESCR", "owner_known")
         }
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(payload, indent=2) + "\n")
+    with TemporaryDirectory(dir=args.output.parent) as directory:
+        pending = Path(directory) / args.output.name
+        pending.write_text(json.dumps(payload, indent=2) + "\n")
+        pending.replace(args.output)
     if args.reliability_plot:
         from matplotlib.figure import Figure
 
