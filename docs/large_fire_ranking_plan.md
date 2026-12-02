@@ -1,6 +1,6 @@
 # Large-fire watch list: work plan
 
-**Status:** draft for peer review. The numbers below come from quick exploratory runs (untuned models, 3 repeats), not from the project's own pipeline. Reproduce them in Step 1 before trusting them.
+**Status:** implementation on `large-fire-ranking`. See the [experiment report](large_fire_ranking_results.md) for the reproduced results. Section 3 preserves the original exploratory reference numbers.
 **Data:** `data/clean_ca_2016_2020_audited.parquet` (43,561 California fires, 2016–2020) and the raw `data/20XX_FPA_FOD_cons.csv` files.
 
 ---
@@ -17,7 +17,7 @@ Use one branch from `main` and one pull request, with five reviewable commits:
 
 The regional and year evaluations hold out different things. Leave-one-year-out can train on years after the test year. A claim about future years or jointly new regions and years requires a separate forward or joint holdout. The existing saved regional split stays available for the original benchmark.
 
-A bootstrap draw resamples the same regions across all repeats, then averages the repeat-level metrics. The interval describes variation from resampling regions with the fitted predictions held fixed. For model comparisons, use paired draws and report the interval for the difference. Treat pooled scores as a retrospective watch list. To estimate a daily operational queue, evaluate the capacity rule within each day or other agreed decision window.
+A bootstrap draw resamples the same regions across all repeats, then averages the repeat-level metrics. The interval describes variation from resampling regions with the fitted predictions held fixed. The reported ranges describe each model separately. A paired interval for the difference would answer whether an observed gain is reliable. Treat pooled scores as a retrospective watch list. To estimate a daily operational queue, evaluate the capacity rule within each day or other agreed decision window.
 
 Check the availability of discovery-day weather and owner metadata at the intended scoring time before treating the watch list as operational. For example, full-day weather summaries can include observations after discovery. A gain among records with a known owner measures association and still leaves open when that owner was recorded.
 
@@ -28,7 +28,7 @@ The initial three-seed model-3 reproduction for ≥1,000 acres yielded AP 0.0487
 Fewer than 1% of our fires reach 1,000 acres (320 of 43,561), but they cause about 97% of the burned area. A model that always says "small" scores well on accuracy and never finds a large fire. We are changing the question from *"what size will this fire be?"* to *"which fires should we look at first?"* The product is a **risk score and a watch list**, judged by how many large fires land in the top few percent of the list.
 
 **Target result we want to be able to say, with error bars:**
-> "If we flag the riskiest 10% of fires, the list contains about X% of the fires that reach 1,000 acres, versus 10% by random chance. About 1 in Y flagged fires becomes large. This holds on regions and years the model has never seen."
+> "If we flag the riskiest 10% of fires, the list contains about X% of the fires that reach 1,000 acres, versus 10% by random chance. About 1 in Y flagged fires becomes large. Separate evaluations hold out entire regions and entire years."
 
 ## 2. Key facts (so you don't have to rediscover them)
 
@@ -171,11 +171,11 @@ Effort labels: S = under half a day, M = about a day, L = several days.
 
 ## 6. Deliverables checklist
 
-- [ ] `src/rank_eval.py` (or notebook) with the evaluation harness and saved JSON results
+- [x] `src/rank_eval.py` with the evaluation harness and saved baseline JSON
 - [ ] Scoreboard table with bootstrap ranges for Steps 3, 4, 6
-- [ ] Gain-curve figure
+- [x] Gain-curve figure
 - [ ] Owner-field audit paragraph (Step 5)
-- [ ] Updated cleaning notebook that keeps `FOD_ID` and the added columns
+- [x] Updated cleaning notebook that keeps `FOD_ID` and the added columns
 - [ ] Final write-up (Step 9) and a README update replacing "Results: not yet recorded"
 - [ ] Peer review and `[AI: Claude – scope]` notes on any AI-assisted code
 
