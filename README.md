@@ -10,6 +10,12 @@ features while leaving out owner raised the average to about 189 large fires
 caught at the same review budget. See the
 [ranking results](docs/large_fire_ranking_results.md) for the comparison and its limits.
 
+Compare historical review budgets of 5%, 10%, and 20% using the saved results.
+
+```sh
+python -m src.review_budget --budget 10
+```
+
 ## MLP regression and feature ablation
 
 The MLP uses TensorFlow/Keras. From the repository root, use a Python

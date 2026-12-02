@@ -19,6 +19,41 @@ runs that held out whole regions. The ranges for the two models overlap, so
 23 is an observed average from these runs. A live forecast still needs testing
 with inputs available at the time each fire is scored.
 
+## What “flag for review” means
+
+Imagine 100 cards, one for each reported fire. You have time to look at 10
+cards closely. The model puts the cards in order, starting with the fires
+it thinks have the best chance of growing large. You mark the first 10
+cards with a star. That star is a flag. It means “look at this one first.”
+
+For this study we already knew how big the fires eventually got. We hid
+those answers when the model scored each held-out region, then checked
+how many stars landed on fires that reached 1,000 acres. The 43,561
+historical fires act like one big deck. Taking the top 10% and rounding
+up gives 4,357 review spots.
+
+## What the result tells us
+
+- **The extra inputs helped prioritize in this dataset.** The richer model
+  caught about 23 more large fires at the same 10% budget. The historical
+  model comparison is an average across five ways of holding out regions.
+- **Review capacity still matters.** At that budget the richer model
+  flagged about 189 large fires and about 4,168 fires below the cutoff.
+  About 131 of the 320 large fires fell below the review line.
+- **The strongest claim is about historical ranking.** The uncertainty
+  ranges overlap, and some inputs summarize the whole discovery day.
+  A live watch list would need inputs available when a fire is reported
+  and a test that trains on earlier years and scores later ones.
+
+Compare the three tested budgets from the repository root. This reads
+the saved results and needs only Python.
+
+```sh
+python -m src.review_budget --budget 5
+python -m src.review_budget --budget 10
+python -m src.review_budget --budget 20
+```
+
 ## Flagging budget
 
 The primary model is histogram gradient boosting with the original model-3 features. The 10% budget is an illustrative operating point. Counts below average held-out watch lists across five repeats. Fractional counts come from averaging and can also arise when scores tie at a cutoff.
@@ -144,7 +179,7 @@ Each held-out year is scored by a model trained on the other years. The pooled r
 
 ## Multi-threshold training
 
-The tree-rank ensemble comparison is still running. The single- and four-output neural networks use the same hidden layers, 20 training epochs, and binary loss per output. The four-output model sums the losses; both use the output corresponding to the evaluated outcome. Compare both AP and catch before judging whether the extra training targets help.
+This table reports the completed neural network comparisons alongside the direct histogram-boosting reference. The single- and four-output neural networks use the same hidden layers, 20 training epochs, and binary loss per output. The four-output model sums the losses; both use the output corresponding to the evaluated outcome. Compare both AP and catch before judging whether the extra training targets help.
 
 **Outcome ≥1,000 acres**
 
