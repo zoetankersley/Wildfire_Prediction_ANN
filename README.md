@@ -4,16 +4,16 @@ Yay!
 
 ## Large-fire watch list
 
-On historical California fires, the original model caught 166 of the 320 fires
-that reached 1,000 acres when it flagged 4,357 fires for review. Adding raw
-features while leaving out owner raised the average to about 189 large fires
-caught at the same review budget. See the
-[ranking results](docs/large_fire_ranking_results.md) for the comparison and its limits.
+In a daily replay of 2020 California fires, the watch list flagged around 12%
+of fires and caught about 31 of the 98 that eventually reached 1,000 acres.
+Location and season alone caught about 21. Random review at the same budget
+would be expected to catch about 11. See the
+[replay results](docs/large_fire_ranking_results.md) for the setup and its limits.
 
-Compare historical review budgets of 5%, 10%, and 20% using the saved results.
+Run with the audited parquet rebuilt using the current cleaning notebook.
 
 ```sh
-python -m src.review_budget --budget 10
+OMP_NUM_THREADS=1 python -m src.rank_forward
 ```
 
 ## MLP regression and feature ablation

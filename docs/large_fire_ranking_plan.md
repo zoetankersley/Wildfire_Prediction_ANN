@@ -1,6 +1,6 @@
 # Large-fire watch list: work plan
 
-**Status:** implementation on `large-fire-ranking`. See the [experiment report](large_fire_ranking_results.md) for the reproduced results. Section 3 preserves the original exploratory reference numbers.
+**Status:** original exploratory plan. See the [2020 replay report](large_fire_ranking_results.md) for the current result. Section 3 preserves the original exploratory reference numbers.
 **Data:** `data/clean_ca_2016_2020_audited.parquet` (43,561 California fires, 2016–2020) and the raw `data/20XX_FPA_FOD_cons.csv` files.
 
 ---
