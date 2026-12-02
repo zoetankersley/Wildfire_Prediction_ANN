@@ -71,10 +71,9 @@ class RankedOutcomes:
         precision = np.divide(positive, total, out=np.zeros_like(total), where=total > 0)
         false_positives = total - positive
         metrics = {
-            "average_precision": float(np.dot(increments, precision) / positives),
-            "roc_auc": float(np.dot(
-                np.diff(false_positives, prepend=0),
-                positive - increments / 2,
+            "average_precision": float(np.sum(increments * precision) / positives),
+            "roc_auc": float(np.sum(
+                np.diff(false_positives, prepend=0) * (positive - increments / 2),
             ) / (positives * negatives)),
         }
         for budget in BUDGETS:
@@ -238,12 +237,13 @@ MULTITASK_THRESHOLDS = (10, 100, 1000, 5000)
 MULTITASK_EPOCHS = 20
 
 
-class MultiThresholdMLP:
+class ThresholdMLP:
     """Train a shared network with a separate logit for each acreage cutoff."""
 
-    def __init__(self, df, threshold, seed):
+    def __init__(self, df, threshold, seed, output_thresholds):
         self.acres = df["FIRE_SIZE"]
-        self.head = MULTITASK_THRESHOLDS.index(threshold)
+        self.output_thresholds = output_thresholds
+        self.head = output_thresholds.index(threshold)
         self.seed = seed
         self.transform = make_pipeline(SimpleImputer(strategy="median"), StandardScaler())
 
@@ -253,7 +253,7 @@ class MultiThresholdMLP:
         config = ClassifierConfig()
         inputs = self.transform.fit_transform(features)
         acres = self.acres.loc[features.index].to_numpy()
-        labels = (acres[:, None] >= np.asarray(MULTITASK_THRESHOLDS)).astype(np.float32)
+        labels = (acres[:, None] >= np.asarray(self.output_thresholds)).astype(np.float32)
 
         def threshold_loss(y_true, logits):
             return tf.reduce_sum(tf.nn.sigmoid_cross_entropy_with_logits(labels=y_true, logits=logits), axis=1)
@@ -261,7 +261,7 @@ class MultiThresholdMLP:
         keras.backend.clear_session()
         keras.utils.set_random_seed(self.seed)
         with tf.device("/CPU:0"):
-            self.model = build_classifier(inputs.shape[1], len(MULTITASK_THRESHOLDS), config)
+            self.model = build_classifier(inputs.shape[1], len(self.output_thresholds), config)
             self.model.compile(optimizer=keras.optimizers.AdamW(config.learning_rate), loss=threshold_loss)
             self.model.fit(inputs, labels, epochs=MULTITASK_EPOCHS, batch_size=config.batch_size, verbose=0)
         return self
@@ -283,7 +283,8 @@ def model_factory(name, df, scheme, threshold, columns):
     if name in THRESHOLD_ENSEMBLES:
         return lambda seed, fold: ThresholdEnsemble(df, THRESHOLD_ENSEMBLES[name], seed, columns)
     return {
-        "multi_mlp": lambda seed, fold: MultiThresholdMLP(df, threshold, seed),
+        "binary_mlp": lambda seed, fold: ThresholdMLP(df, threshold, seed, (threshold,)),
+        "multi_mlp": lambda seed, fold: ThresholdMLP(df, threshold, seed, MULTITASK_THRESHOLDS),
         "mlp": lambda seed, fold: SizeClassRanking(df, scheme, threshold, seed),
         "hist": lambda seed, fold: hist_model(seed, columns),
         "random": lambda seed, fold: RandomScores(np.random.SeedSequence([seed, fold])),
@@ -336,9 +337,10 @@ def summarize(target, predictions, groups, seeds, resamples):
 
 def save_gain_curve(path, curves):
     """Plot mean catch at each flag rate for the primary outcome."""
-    import matplotlib.pyplot as plt
+    from matplotlib.figure import Figure
 
-    fig, ax = plt.subplots()
+    fig = Figure()
+    ax = fig.subplots()
     for name, (target, predictions) in curves.items():
         gains = []
         for scores in predictions:
@@ -353,7 +355,6 @@ def save_gain_curve(path, curves):
     ax.legend()
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=160, bbox_inches="tight")
-    plt.close(fig)
 
 
 def main():
@@ -363,7 +364,7 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("results/large_fire_ranking_baseline.json"))
     parser.add_argument("--scheme", choices=("region", "year", "random"), default="region")
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
-    parser.add_argument("--models", choices=("hist", "random", "logistic", "forest", "mlp", "multi_mlp", *THRESHOLD_ENSEMBLES),
+    parser.add_argument("--models", choices=("hist", "random", "logistic", "forest", "mlp", "binary_mlp", "multi_mlp", *THRESHOLD_ENSEMBLES),
                         nargs="+", default=["hist"])
     parser.add_argument("--bootstrap", type=int, default=0)
     parser.add_argument("--gain-curve", type=Path)
@@ -380,7 +381,7 @@ def main():
     if args.bootstrap < 0:
         parser.error("--bootstrap must be nonnegative")
 
-    if {"mlp", "multi_mlp"}.intersection(args.models):
+    if {"mlp", "binary_mlp", "multi_mlp"}.intersection(args.models):
         from .mlp_classifier import tf
 
         tf.config.threading.set_intra_op_parallelism_threads(1)
@@ -461,10 +462,13 @@ def main():
             .to_dict("records")
             for col in ("OWNER_DESCR", "owner_known")
         }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(payload, indent=2) + "\n")
     if args.reliability_plot:
-        import matplotlib.pyplot as plt
+        from matplotlib.figure import Figure
 
-        fig, ax = plt.subplots()
+        fig = Figure()
+        ax = fig.subplots()
         observed = reliability["1000"]["observed"]
         predicted = reliability["1000"]["predicted"]
         limit = max(observed + predicted)
@@ -474,11 +478,8 @@ def main():
         ax.legend()
         args.reliability_plot.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(args.reliability_plot, dpi=160, bbox_inches="tight")
-        plt.close(fig)
     if args.gain_curve:
         save_gain_curve(args.gain_curve, curves)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(payload, indent=2) + "\n")
 
 
 if __name__ == "__main__":
