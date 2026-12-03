@@ -42,24 +42,20 @@ def daily_review(target, scores, days):
     }
 
 
-def main():
-    """Train on 2016–2018 and score the daily queues in 2020."""
-    parser = argparse.ArgumentParser(description=main.__doc__)
-    parser.add_argument("--data", type=Path, default=DATA_PATH)
-    parser.add_argument("--output", type=Path, default=Path("results/large_fire_ranking_forward.json"))
-    args = parser.parse_args()
-    full, parts, provenance = load_experiment(args.data)
+LARGE_ACRES = 1000
+
+
+def forward_setup(data_path):
+    """Return the 2016–2018 training fires, 2020 test fires, feature variants and provenance."""
+    full, parts, provenance = load_experiment(data_path)
     df = full.loc[full.index.isin(pd.concat(parts).index)]
     train = df[df["FIRE_YEAR"].between(2016, 2018)]
     test = df[df["FIRE_YEAR"].eq(2020)]
     if test["DISCOVERY_DOY"].isna().any():
-        parser.error("The 2020 test fires must all have a discovery day.")
+        raise ValueError("The 2020 test fires must all have a discovery day.")
     missing = [column for column in DISCOVERY_STATION_COUNTS if column not in df]
     if missing:
-        parser.error("Rebuild the audited parquet with the updated cleaning notebook to include fire-station counts.")
-    threshold = 1000
-    y_train = train["FIRE_SIZE"].ge(threshold)
-    y_test = test["FIRE_SIZE"].ge(threshold).to_numpy()
+        raise ValueError("Rebuild the audited parquet with the updated cleaning notebook to include fire-station counts.")
     static = GEOGRAPHY + [
         col for col in feature_sets(df)["model3_all"] if col.startswith(("LC_", "EVT_"))
     ]
@@ -70,6 +66,22 @@ def main():
             DISCOVERY_CONTEXT + static + DISCOVERY_STATION_COUNTS
         )),
     }
+    return df, train, test, variants, provenance
+
+
+def main():
+    """Train on 2016–2018 and score the daily queues in 2020."""
+    parser = argparse.ArgumentParser(description=main.__doc__)
+    parser.add_argument("--data", type=Path, default=DATA_PATH)
+    parser.add_argument("--output", type=Path, default=Path("results/large_fire_ranking_forward.json"))
+    args = parser.parse_args()
+    try:
+        df, train, test, variants, provenance = forward_setup(args.data)
+    except ValueError as error:
+        parser.error(str(error))
+    threshold = LARGE_ACRES
+    y_train = train["FIRE_SIZE"].ge(threshold)
+    y_test = test["FIRE_SIZE"].ge(threshold).to_numpy()
     comparisons = {}
     for name, columns in variants.items():
         model = hist_model(SPLIT_SEED, columns)
