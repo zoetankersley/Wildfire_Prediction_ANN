@@ -1,0 +1,2092 @@
+{
+  "data_sha256": "a3b6c2238e83d42f9d65e51e96e542fb1a973fb571d31fe6df7962a79aeb3ba5",
+  "git_commit": "70cf7c9ef00010e0e6aba8d8158131f457ba8fe6",
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1"
+  },
+  "train_years": [
+    2016,
+    2017,
+    2018
+  ],
+  "test_year": 2020,
+  "train_rows": 26907,
+  "test_rows": 10200,
+  "test_positives": 98,
+  "large_acres": 1000,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "hist_parameters": {
+    "max_depth": 4,
+    "learning_rate": 0.05,
+    "max_iter": 200,
+    "min_samples_leaf": 40,
+    "l2_regularization": 1.0,
+    "class_weight": "balanced"
+  },
+  "features": {
+    "location_season": [
+      "DISCOVERY_DOY",
+      "DISCOVERY_MONTH",
+      "LATITUDE",
+      "LONGITUDE"
+    ],
+    "terrain_land_cover": [
+      "DISCOVERY_DOY",
+      "DISCOVERY_MONTH",
+      "LATITUDE",
+      "LONGITUDE",
+      "Elevation",
+      "Slope",
+      "TPI",
+      "Elevation_1km",
+      "Slope_1km",
+      "TPI_1km",
+      "Aspect_sin",
+      "Aspect_cos",
+      "Aspect_1km_sin",
+      "Aspect_1km_cos",
+      "LC_0.0",
+      "LC_11.0",
+      "LC_21.0",
+      "LC_22.0",
+      "LC_23.0",
+      "LC_24.0",
+      "LC_31.0",
+      "LC_41.0",
+      "LC_42.0",
+      "LC_43.0",
+      "LC_52.0",
+      "LC_71.0",
+      "LC_81.0",
+      "LC_82.0",
+      "LC_90.0",
+      "LC_95.0",
+      "EVT_7027.0",
+      "EVT_7028.0",
+      "EVT_7030.0",
+      "EVT_7031.0",
+      "EVT_7032.0",
+      "EVT_7043.0",
+      "EVT_7092.0",
+      "EVT_7098.0",
+      "EVT_7105.0",
+      "EVT_7110.0",
+      "EVT_7296.0",
+      "EVT_7297.0",
+      "EVT_7298.0",
+      "EVT_7299.0",
+      "EVT_7901.0",
+      "EVT_7904.0",
+      "EVT_7913.0",
+      "EVT_7914.0",
+      "EVT_7984.0",
+      "EVT_9301.0",
+      "EVT_other"
+    ],
+    "terrain_land_cover_stations": [
+      "DISCOVERY_DOY",
+      "DISCOVERY_MONTH",
+      "LATITUDE",
+      "LONGITUDE",
+      "Elevation",
+      "Slope",
+      "TPI",
+      "Elevation_1km",
+      "Slope_1km",
+      "TPI_1km",
+      "Aspect_sin",
+      "Aspect_cos",
+      "Aspect_1km_sin",
+      "Aspect_1km_cos",
+      "LC_0.0",
+      "LC_11.0",
+      "LC_21.0",
+      "LC_22.0",
+      "LC_23.0",
+      "LC_24.0",
+      "LC_31.0",
+      "LC_41.0",
+      "LC_42.0",
+      "LC_43.0",
+      "LC_52.0",
+      "LC_71.0",
+      "LC_81.0",
+      "LC_82.0",
+      "LC_90.0",
+      "LC_95.0",
+      "EVT_7027.0",
+      "EVT_7028.0",
+      "EVT_7030.0",
+      "EVT_7031.0",
+      "EVT_7032.0",
+      "EVT_7043.0",
+      "EVT_7092.0",
+      "EVT_7098.0",
+      "EVT_7105.0",
+      "EVT_7110.0",
+      "EVT_7296.0",
+      "EVT_7297.0",
+      "EVT_7298.0",
+      "EVT_7299.0",
+      "EVT_7901.0",
+      "EVT_7904.0",
+      "EVT_7913.0",
+      "EVT_7914.0",
+      "EVT_7984.0",
+      "EVT_9301.0",
+      "EVT_other",
+      "No_FireStation_5.0km",
+      "No_FireStation_10.0km",
+      "No_FireStation_20.0km"
+    ]
+  },
+  "models": {
+    "logistic": {
+      "location_season": {
+        "pooled": {
+          "average_precision": {
+            "mean": 0.012945446852754958,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.6456177600717579,
+            "std": 0.0
+          },
+          "catch_at_5": {
+            "mean": 0.04081632653061224,
+            "std": 0.0
+          },
+          "precision_at_5": {
+            "mean": 0.00784313725490196,
+            "std": 0.0
+          },
+          "flagged_at_5": {
+            "mean": 510.0,
+            "std": 0.0
+          },
+          "caught_at_5": {
+            "mean": 4.0,
+            "std": 0.0
+          },
+          "false_alarms_at_5": {
+            "mean": 506.0,
+            "std": 0.0
+          },
+          "lift_at_5": {
+            "mean": 0.8163265306122448,
+            "std": 0.0
+          },
+          "catch_at_10": {
+            "mean": 0.09183673469387756,
+            "std": 0.0
+          },
+          "precision_at_10": {
+            "mean": 0.008823529411764706,
+            "std": 0.0
+          },
+          "flagged_at_10": {
+            "mean": 1020.0,
+            "std": 0.0
+          },
+          "caught_at_10": {
+            "mean": 9.0,
+            "std": 0.0
+          },
+          "false_alarms_at_10": {
+            "mean": 1011.0,
+            "std": 0.0
+          },
+          "lift_at_10": {
+            "mean": 0.9183673469387755,
+            "std": 0.0
+          },
+          "catch_at_20": {
+            "mean": 0.1836734693877551,
+            "std": 0.0
+          },
+          "precision_at_20": {
+            "mean": 0.008823529411764706,
+            "std": 0.0
+          },
+          "flagged_at_20": {
+            "mean": 2040.0,
+            "std": 0.0
+          },
+          "caught_at_20": {
+            "mean": 18.0,
+            "std": 0.0
+          },
+          "false_alarms_at_20": {
+            "mean": 2022.0,
+            "std": 0.0
+          },
+          "lift_at_20": {
+            "mean": 0.9183673469387755,
+            "std": 0.0
+          }
+        },
+        "daily": {
+          "days": {
+            "mean": 364.0,
+            "std": 0.0
+          },
+          "flagged": {
+            "mean": 1195.0,
+            "std": 0.0
+          },
+          "flagged_share": {
+            "mean": 0.11715686274509803,
+            "std": 1.3877787807814457e-17
+          },
+          "caught": {
+            "mean": 15.0,
+            "std": 0.0
+          },
+          "random_expected_caught": {
+            "mean": 10.640698810812701,
+            "std": 0.0
+          },
+          "catch": {
+            "mean": 0.15306122448979592,
+            "std": 0.0
+          },
+          "precision": {
+            "mean": 0.012552301255230125,
+            "std": 0.0
+          }
+        },
+        "per_seed": {
+          "42": {
+            "pooled": {
+              "average_precision": 0.012945446852754958,
+              "roc_auc": 0.6456177600717579,
+              "catch_at_5": 0.04081632653061224,
+              "precision_at_5": 0.00784313725490196,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 4.0,
+              "false_alarms_at_5": 506.0,
+              "lift_at_5": 0.8163265306122448,
+              "catch_at_10": 0.09183673469387756,
+              "precision_at_10": 0.008823529411764706,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 9.0,
+              "false_alarms_at_10": 1011.0,
+              "lift_at_10": 0.9183673469387755,
+              "catch_at_20": 0.1836734693877551,
+              "precision_at_20": 0.008823529411764706,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 18.0,
+              "false_alarms_at_20": 2022.0,
+              "lift_at_20": 0.9183673469387755
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 15.0,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.15306122448979592,
+              "precision": 0.012552301255230125
+            }
+          },
+          "43": {
+            "pooled": {
+              "average_precision": 0.012945446852754958,
+              "roc_auc": 0.6456177600717579,
+              "catch_at_5": 0.04081632653061224,
+              "precision_at_5": 0.00784313725490196,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 4.0,
+              "false_alarms_at_5": 506.0,
+              "lift_at_5": 0.8163265306122448,
+              "catch_at_10": 0.09183673469387756,
+              "precision_at_10": 0.008823529411764706,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 9.0,
+              "false_alarms_at_10": 1011.0,
+              "lift_at_10": 0.9183673469387755,
+              "catch_at_20": 0.1836734693877551,
+              "precision_at_20": 0.008823529411764706,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 18.0,
+              "false_alarms_at_20": 2022.0,
+              "lift_at_20": 0.9183673469387755
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 15.0,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.15306122448979592,
+              "precision": 0.012552301255230125
+            }
+          },
+          "44": {
+            "pooled": {
+              "average_precision": 0.012945446852754958,
+              "roc_auc": 0.6456177600717579,
+              "catch_at_5": 0.04081632653061224,
+              "precision_at_5": 0.00784313725490196,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 4.0,
+              "false_alarms_at_5": 506.0,
+              "lift_at_5": 0.8163265306122448,
+              "catch_at_10": 0.09183673469387756,
+              "precision_at_10": 0.008823529411764706,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 9.0,
+              "false_alarms_at_10": 1011.0,
+              "lift_at_10": 0.9183673469387755,
+              "catch_at_20": 0.1836734693877551,
+              "precision_at_20": 0.008823529411764706,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 18.0,
+              "false_alarms_at_20": 2022.0,
+              "lift_at_20": 0.9183673469387755
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 15.0,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.15306122448979592,
+              "precision": 0.012552301255230125
+            }
+          }
+        }
+      },
+      "terrain_land_cover": {
+        "pooled": {
+          "average_precision": {
+            "mean": 0.026162752873486,
+            "std": 0.0
+          },
+          "roc_auc": {
+            "mean": 0.7586717522090999,
+            "std": 0.0
+          },
+          "catch_at_5": {
+            "mean": 0.15306122448979592,
+            "std": 0.0
+          },
+          "precision_at_5": {
+            "mean": 0.02941176470588235,
+            "std": 3.469446951953614e-18
+          },
+          "flagged_at_5": {
+            "mean": 510.0,
+            "std": 0.0
+          },
+          "caught_at_5": {
+            "mean": 15.0,
+            "std": 0.0
+          },
+          "false_alarms_at_5": {
+            "mean": 495.0,
+            "std": 0.0
+          },
+          "lift_at_5": {
+            "mean": 3.061224489795918,
+            "std": 0.0
+          },
+          "catch_at_10": {
+            "mean": 0.3469387755102041,
+            "std": 0.0
+          },
+          "precision_at_10": {
+            "mean": 0.03333333333333333,
+            "std": 0.0
+          },
+          "flagged_at_10": {
+            "mean": 1020.0,
+            "std": 0.0
+          },
+          "caught_at_10": {
+            "mean": 34.0,
+            "std": 0.0
+          },
+          "false_alarms_at_10": {
+            "mean": 986.0,
+            "std": 0.0
+          },
+          "lift_at_10": {
+            "mean": 3.4693877551020407,
+            "std": 0.0
+          },
+          "catch_at_20": {
+            "mean": 0.5918367346938775,
+            "std": 0.0
+          },
+          "precision_at_20": {
+            "mean": 0.028431372549019607,
+            "std": 0.0
+          },
+          "flagged_at_20": {
+            "mean": 2040.0,
+            "std": 0.0
+          },
+          "caught_at_20": {
+            "mean": 58.0,
+            "std": 0.0
+          },
+          "false_alarms_at_20": {
+            "mean": 1982.0,
+            "std": 0.0
+          },
+          "lift_at_20": {
+            "mean": 2.9591836734693877,
+            "std": 0.0
+          }
+        },
+        "daily": {
+          "days": {
+            "mean": 364.0,
+            "std": 0.0
+          },
+          "flagged": {
+            "mean": 1195.0,
+            "std": 0.0
+          },
+          "flagged_share": {
+            "mean": 0.11715686274509803,
+            "std": 1.3877787807814457e-17
+          },
+          "caught": {
+            "mean": 21.0,
+            "std": 0.0
+          },
+          "random_expected_caught": {
+            "mean": 10.640698810812701,
+            "std": 0.0
+          },
+          "catch": {
+            "mean": 0.21428571428571427,
+            "std": 0.0
+          },
+          "precision": {
+            "mean": 0.017573221757322177,
+            "std": 0.0
+          }
+        },
+        "per_seed": {
+          "42": {
+            "pooled": {
+              "average_precision": 0.026162752873486,
+              "roc_auc": 0.7586717522090999,
+              "catch_at_5": 0.15306122448979592,
+              "precision_at_5": 0.029411764705882353,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 15.0,
+              "false_alarms_at_5": 495.0,
+              "lift_at_5": 3.061224489795918,
+              "catch_at_10": 0.3469387755102041,
+              "precision_at_10": 0.03333333333333333,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 34.0,
+              "false_alarms_at_10": 986.0,
+              "lift_at_10": 3.4693877551020407,
+              "catch_at_20": 0.5918367346938775,
+              "precision_at_20": 0.028431372549019607,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 58.0,
+              "false_alarms_at_20": 1982.0,
+              "lift_at_20": 2.9591836734693877
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 21.0,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.21428571428571427,
+              "precision": 0.017573221757322177
+            }
+          },
+          "43": {
+            "pooled": {
+              "average_precision": 0.026162752873486,
+              "roc_auc": 0.7586717522090999,
+              "catch_at_5": 0.15306122448979592,
+              "precision_at_5": 0.029411764705882353,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 15.0,
+              "false_alarms_at_5": 495.0,
+              "lift_at_5": 3.061224489795918,
+              "catch_at_10": 0.3469387755102041,
+              "precision_at_10": 0.03333333333333333,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 34.0,
+              "false_alarms_at_10": 986.0,
+              "lift_at_10": 3.4693877551020407,
+              "catch_at_20": 0.5918367346938775,
+              "precision_at_20": 0.028431372549019607,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 58.0,
+              "false_alarms_at_20": 1982.0,
+              "lift_at_20": 2.9591836734693877
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 21.0,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.21428571428571427,
+              "precision": 0.017573221757322177
+            }
+          },
+          "44": {
+            "pooled": {
+              "average_precision": 0.026162752873486,
+              "roc_auc": 0.7586717522090999,
+              "catch_at_5": 0.15306122448979592,
+              "precision_at_5": 0.029411764705882353,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 15.0,
+              "false_alarms_at_5": 495.0,
+              "lift_at_5": 3.061224489795918,
+              "catch_at_10": 0.3469387755102041,
+              "precision_at_10": 0.03333333333333333,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 34.0,
+              "false_alarms_at_10": 986.0,
+              "lift_at_10": 3.4693877551020407,
+              "catch_at_20": 0.5918367346938775,
+              "precision_at_20": 0.028431372549019607,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 58.0,
+              "false_alarms_at_20": 1982.0,
+              "lift_at_20": 2.9591836734693877
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 21.0,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.21428571428571427,
+              "precision": 0.017573221757322177
+            }
+          }
+        }
+      },
+      "terrain_land_cover_stations": {
+        "pooled": {
+          "average_precision": {
+            "mean": 0.027369333166068637,
+            "std": 3.469446951953614e-18
+          },
+          "roc_auc": {
+            "mean": 0.7693273508175791,
+            "std": 0.0
+          },
+          "catch_at_5": {
+            "mean": 0.16326530612244897,
+            "std": 0.0
+          },
+          "precision_at_5": {
+            "mean": 0.03137254901960784,
+            "std": 0.0
+          },
+          "flagged_at_5": {
+            "mean": 510.0,
+            "std": 0.0
+          },
+          "caught_at_5": {
+            "mean": 16.0,
+            "std": 0.0
+          },
+          "false_alarms_at_5": {
+            "mean": 494.0,
+            "std": 0.0
+          },
+          "lift_at_5": {
+            "mean": 3.265306122448979,
+            "std": 0.0
+          },
+          "catch_at_10": {
+            "mean": 0.336734693877551,
+            "std": 0.0
+          },
+          "precision_at_10": {
+            "mean": 0.03235294117647059,
+            "std": 0.0
+          },
+          "flagged_at_10": {
+            "mean": 1020.0,
+            "std": 0.0
+          },
+          "caught_at_10": {
+            "mean": 33.0,
+            "std": 0.0
+          },
+          "false_alarms_at_10": {
+            "mean": 987.0,
+            "std": 0.0
+          },
+          "lift_at_10": {
+            "mean": 3.3673469387755097,
+            "std": 0.0
+          },
+          "catch_at_20": {
+            "mean": 0.5306122448979592,
+            "std": 0.0
+          },
+          "precision_at_20": {
+            "mean": 0.025490196078431376,
+            "std": 3.469446951953614e-18
+          },
+          "flagged_at_20": {
+            "mean": 2040.0,
+            "std": 0.0
+          },
+          "caught_at_20": {
+            "mean": 52.0,
+            "std": 0.0
+          },
+          "false_alarms_at_20": {
+            "mean": 1988.0,
+            "std": 0.0
+          },
+          "lift_at_20": {
+            "mean": 2.6530612244897958,
+            "std": 0.0
+          }
+        },
+        "daily": {
+          "days": {
+            "mean": 364.0,
+            "std": 0.0
+          },
+          "flagged": {
+            "mean": 1195.0,
+            "std": 0.0
+          },
+          "flagged_share": {
+            "mean": 0.11715686274509803,
+            "std": 1.3877787807814457e-17
+          },
+          "caught": {
+            "mean": 27.0,
+            "std": 0.0
+          },
+          "random_expected_caught": {
+            "mean": 10.640698810812701,
+            "std": 0.0
+          },
+          "catch": {
+            "mean": 0.2755102040816326,
+            "std": 0.0
+          },
+          "precision": {
+            "mean": 0.022594142259414227,
+            "std": 0.0
+          }
+        },
+        "per_seed": {
+          "42": {
+            "pooled": {
+              "average_precision": 0.027369333166068634,
+              "roc_auc": 0.7693273508175791,
+              "catch_at_5": 0.16326530612244897,
+              "precision_at_5": 0.03137254901960784,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 16.0,
+              "false_alarms_at_5": 494.0,
+              "lift_at_5": 3.265306122448979,
+              "catch_at_10": 0.336734693877551,
+              "precision_at_10": 0.03235294117647059,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 33.0,
+              "false_alarms_at_10": 987.0,
+              "lift_at_10": 3.3673469387755097,
+              "catch_at_20": 0.5306122448979592,
+              "precision_at_20": 0.025490196078431372,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 52.0,
+              "false_alarms_at_20": 1988.0,
+              "lift_at_20": 2.6530612244897958
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 27.0,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.2755102040816326,
+              "precision": 0.022594142259414227
+            }
+          },
+          "43": {
+            "pooled": {
+              "average_precision": 0.027369333166068634,
+              "roc_auc": 0.7693273508175791,
+              "catch_at_5": 0.16326530612244897,
+              "precision_at_5": 0.03137254901960784,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 16.0,
+              "false_alarms_at_5": 494.0,
+              "lift_at_5": 3.265306122448979,
+              "catch_at_10": 0.336734693877551,
+              "precision_at_10": 0.03235294117647059,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 33.0,
+              "false_alarms_at_10": 987.0,
+              "lift_at_10": 3.3673469387755097,
+              "catch_at_20": 0.5306122448979592,
+              "precision_at_20": 0.025490196078431372,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 52.0,
+              "false_alarms_at_20": 1988.0,
+              "lift_at_20": 2.6530612244897958
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 27.0,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.2755102040816326,
+              "precision": 0.022594142259414227
+            }
+          },
+          "44": {
+            "pooled": {
+              "average_precision": 0.027369333166068634,
+              "roc_auc": 0.7693273508175791,
+              "catch_at_5": 0.16326530612244897,
+              "precision_at_5": 0.03137254901960784,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 16.0,
+              "false_alarms_at_5": 494.0,
+              "lift_at_5": 3.265306122448979,
+              "catch_at_10": 0.336734693877551,
+              "precision_at_10": 0.03235294117647059,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 33.0,
+              "false_alarms_at_10": 987.0,
+              "lift_at_10": 3.3673469387755097,
+              "catch_at_20": 0.5306122448979592,
+              "precision_at_20": 0.025490196078431372,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 52.0,
+              "false_alarms_at_20": 1988.0,
+              "lift_at_20": 2.6530612244897958
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 27.0,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.2755102040816326,
+              "precision": 0.022594142259414227
+            }
+          }
+        }
+      }
+    },
+    "forest": {
+      "location_season": {
+        "pooled": {
+          "average_precision": {
+            "mean": 0.03003890081896835,
+            "std": 0.0005773315893075333
+          },
+          "roc_auc": {
+            "mean": 0.69927269066407,
+            "std": 0.0016698758432140517
+          },
+          "catch_at_5": {
+            "mean": 0.20748299319727892,
+            "std": 0.012726725805353544
+          },
+          "precision_at_5": {
+            "mean": 0.03986928104575163,
+            "std": 0.0024455277037738177
+          },
+          "flagged_at_5": {
+            "mean": 510.0,
+            "std": 0.0
+          },
+          "caught_at_5": {
+            "mean": 20.333333333333332,
+            "std": 1.247219128924647
+          },
+          "false_alarms_at_5": {
+            "mean": 489.6666666666667,
+            "std": 1.247219128924647
+          },
+          "lift_at_5": {
+            "mean": 4.149659863945579,
+            "std": 0.25453451610707073
+          },
+          "catch_at_10": {
+            "mean": 0.2891156462585034,
+            "std": 0.004810250212153391
+          },
+          "precision_at_10": {
+            "mean": 0.027777777777777776,
+            "std": 0.0004621612948931683
+          },
+          "flagged_at_10": {
+            "mean": 1020.0,
+            "std": 0.0
+          },
+          "caught_at_10": {
+            "mean": 28.333333333333332,
+            "std": 0.4714045207910317
+          },
+          "false_alarms_at_10": {
+            "mean": 991.6666666666666,
+            "std": 0.4714045207910317
+          },
+          "lift_at_10": {
+            "mean": 2.891156462585034,
+            "std": 0.048102502121534
+          },
+          "catch_at_20": {
+            "mean": 0.4863945578231293,
+            "std": 0.024051251060766922
+          },
+          "precision_at_20": {
+            "mean": 0.023366013071895425,
+            "std": 0.0011554032372329216
+          },
+          "flagged_at_20": {
+            "mean": 2040.0,
+            "std": 0.0
+          },
+          "caught_at_20": {
+            "mean": 47.666666666666664,
+            "std": 2.357022603955158
+          },
+          "false_alarms_at_20": {
+            "mean": 1992.3333333333333,
+            "std": 2.3570226039551585
+          },
+          "lift_at_20": {
+            "mean": 2.431972789115646,
+            "std": 0.12025625530383448
+          }
+        },
+        "daily": {
+          "days": {
+            "mean": 364.0,
+            "std": 0.0
+          },
+          "flagged": {
+            "mean": 1195.0,
+            "std": 0.0
+          },
+          "flagged_share": {
+            "mean": 0.11715686274509803,
+            "std": 1.3877787807814457e-17
+          },
+          "caught": {
+            "mean": 29.666666666666668,
+            "std": 1.8856180831641267
+          },
+          "random_expected_caught": {
+            "mean": 10.640698810812701,
+            "std": 0.0
+          },
+          "catch": {
+            "mean": 0.30272108843537415,
+            "std": 0.019241000848613563
+          },
+          "precision": {
+            "mean": 0.02482566248256625,
+            "std": 0.0015779230821457116
+          }
+        },
+        "per_seed": {
+          "42": {
+            "pooled": {
+              "average_precision": 0.02944616618455801,
+              "roc_auc": 0.6975386769239472,
+              "catch_at_5": 0.19387755102040816,
+              "precision_at_5": 0.03725490196078431,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 19.0,
+              "false_alarms_at_5": 491.0,
+              "lift_at_5": 3.877551020408163,
+              "catch_at_10": 0.2857142857142857,
+              "precision_at_10": 0.027450980392156862,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 28.0,
+              "false_alarms_at_10": 992.0,
+              "lift_at_10": 2.8571428571428568,
+              "catch_at_20": 0.46938775510204084,
+              "precision_at_20": 0.022549019607843137,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 46.0,
+              "false_alarms_at_20": 1994.0,
+              "lift_at_20": 2.3469387755102042
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 31.0,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.3163265306122449,
+              "precision": 0.02594142259414226
+            }
+          },
+          "43": {
+            "pooled": {
+              "average_precision": 0.0308215467455081,
+              "roc_auc": 0.6987513080860933,
+              "catch_at_5": 0.22448979591836735,
+              "precision_at_5": 0.043137254901960784,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 22.0,
+              "false_alarms_at_5": 488.0,
+              "lift_at_5": 4.489795918367347,
+              "catch_at_10": 0.29591836734693877,
+              "precision_at_10": 0.028431372549019607,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 29.0,
+              "false_alarms_at_10": 991.0,
+              "lift_at_10": 2.9591836734693877,
+              "catch_at_20": 0.5204081632653061,
+              "precision_at_20": 0.025,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 51.0,
+              "false_alarms_at_20": 1989.0,
+              "lift_at_20": 2.6020408163265305
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 27.0,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.2755102040816326,
+              "precision": 0.022594142259414227
+            }
+          },
+          "44": {
+            "pooled": {
+              "average_precision": 0.02984898952683894,
+              "roc_auc": 0.7015280869821696,
+              "catch_at_5": 0.20408163265306123,
+              "precision_at_5": 0.0392156862745098,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 20.0,
+              "false_alarms_at_5": 490.0,
+              "lift_at_5": 4.081632653061225,
+              "catch_at_10": 0.2857142857142857,
+              "precision_at_10": 0.027450980392156862,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 28.0,
+              "false_alarms_at_10": 992.0,
+              "lift_at_10": 2.8571428571428568,
+              "catch_at_20": 0.46938775510204084,
+              "precision_at_20": 0.022549019607843137,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 46.0,
+              "false_alarms_at_20": 1994.0,
+              "lift_at_20": 2.3469387755102042
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 31.0,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.3163265306122449,
+              "precision": 0.02594142259414226
+            }
+          }
+        }
+      },
+      "terrain_land_cover": {
+        "pooled": {
+          "average_precision": {
+            "mean": 0.036941824548490945,
+            "std": 0.001055303726836869
+          },
+          "roc_auc": {
+            "mean": 0.7684190979896215,
+            "std": 0.003855465991929234
+          },
+          "catch_at_5": {
+            "mean": 0.25170068027210885,
+            "std": 0.017343603787730547
+          },
+          "precision_at_5": {
+            "mean": 0.048366013071895426,
+            "std": 0.003332692492544304
+          },
+          "flagged_at_5": {
+            "mean": 510.0,
+            "std": 0.0
+          },
+          "caught_at_5": {
+            "mean": 24.666666666666668,
+            "std": 1.699673171197595
+          },
+          "false_alarms_at_5": {
+            "mean": 485.3333333333333,
+            "std": 1.699673171197595
+          },
+          "lift_at_5": {
+            "mean": 5.034013605442177,
+            "std": 0.34687207575461093
+          },
+          "catch_at_10": {
+            "mean": 0.39115646258503406,
+            "std": 0.012726725805353558
+          },
+          "precision_at_10": {
+            "mean": 0.037581699346405234,
+            "std": 0.0012227638518869076
+          },
+          "flagged_at_10": {
+            "mean": 1020.0,
+            "std": 0.0
+          },
+          "caught_at_10": {
+            "mean": 38.333333333333336,
+            "std": 1.247219128924647
+          },
+          "false_alarms_at_10": {
+            "mean": 981.6666666666666,
+            "std": 1.247219128924647
+          },
+          "lift_at_10": {
+            "mean": 3.9115646258503403,
+            "std": 0.12726725805353564
+          },
+          "catch_at_20": {
+            "mean": 0.608843537414966,
+            "std": 0.004810250212153391
+          },
+          "precision_at_20": {
+            "mean": 0.029248366013071892,
+            "std": 0.00023108064744658334
+          },
+          "flagged_at_20": {
+            "mean": 2040.0,
+            "std": 0.0
+          },
+          "caught_at_20": {
+            "mean": 59.666666666666664,
+            "std": 0.4714045207910317
+          },
+          "false_alarms_at_20": {
+            "mean": 1980.3333333333333,
+            "std": 0.4714045207910317
+          },
+          "lift_at_20": {
+            "mean": 3.04421768707483,
+            "std": 0.024051251060766898
+          }
+        },
+        "daily": {
+          "days": {
+            "mean": 364.0,
+            "std": 0.0
+          },
+          "flagged": {
+            "mean": 1195.0,
+            "std": 0.0
+          },
+          "flagged_share": {
+            "mean": 0.11715686274509803,
+            "std": 1.3877787807814457e-17
+          },
+          "caught": {
+            "mean": 27.666666666666668,
+            "std": 1.247219128924647
+          },
+          "random_expected_caught": {
+            "mean": 10.640698810812701,
+            "std": 0.0
+          },
+          "catch": {
+            "mean": 0.282312925170068,
+            "std": 0.012726725805353532
+          },
+          "precision": {
+            "mean": 0.02315202231520223,
+            "std": 0.0010436980158365255
+          }
+        },
+        "per_seed": {
+          "42": {
+            "pooled": {
+              "average_precision": 0.037823353661018806,
+              "roc_auc": 0.7629667190574507,
+              "catch_at_5": 0.24489795918367346,
+              "precision_at_5": 0.047058823529411764,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 24.0,
+              "false_alarms_at_5": 486.0,
+              "lift_at_5": 4.897959183673469,
+              "catch_at_10": 0.3877551020408163,
+              "precision_at_10": 0.03725490196078431,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 38.0,
+              "false_alarms_at_10": 982.0,
+              "lift_at_10": 3.877551020408163,
+              "catch_at_20": 0.6020408163265306,
+              "precision_at_20": 0.02892156862745098,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 59.0,
+              "false_alarms_at_20": 1981.0,
+              "lift_at_20": 3.010204081632653
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 28.0,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.2857142857142857,
+              "precision": 0.023430962343096235
+            }
+          },
+          "43": {
+            "pooled": {
+              "average_precision": 0.0354581416101673,
+              "roc_auc": 0.7711697825041718,
+              "catch_at_5": 0.23469387755102042,
+              "precision_at_5": 0.045098039215686274,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 23.0,
+              "false_alarms_at_5": 487.0,
+              "lift_at_5": 4.6938775510204085,
+              "catch_at_10": 0.40816326530612246,
+              "precision_at_10": 0.0392156862745098,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 40.0,
+              "false_alarms_at_10": 980.0,
+              "lift_at_10": 4.081632653061225,
+              "catch_at_20": 0.6122448979591837,
+              "precision_at_20": 0.029411764705882353,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 60.0,
+              "false_alarms_at_20": 1980.0,
+              "lift_at_20": 3.061224489795918
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 26.0,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.2653061224489796,
+              "precision": 0.021757322175732216
+            }
+          },
+          "44": {
+            "pooled": {
+              "average_precision": 0.03754397837428673,
+              "roc_auc": 0.7711207924072421,
+              "catch_at_5": 0.2755102040816326,
+              "precision_at_5": 0.052941176470588235,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 27.0,
+              "false_alarms_at_5": 483.0,
+              "lift_at_5": 5.5102040816326525,
+              "catch_at_10": 0.37755102040816324,
+              "precision_at_10": 0.03627450980392157,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 37.0,
+              "false_alarms_at_10": 983.0,
+              "lift_at_10": 3.775510204081632,
+              "catch_at_20": 0.6122448979591837,
+              "precision_at_20": 0.029411764705882353,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 60.0,
+              "false_alarms_at_20": 1980.0,
+              "lift_at_20": 3.061224489795918
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 29.0,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.29591836734693877,
+              "precision": 0.024267782426778243
+            }
+          }
+        }
+      },
+      "terrain_land_cover_stations": {
+        "pooled": {
+          "average_precision": {
+            "mean": 0.046726530341037874,
+            "std": 0.0014192120728598878
+          },
+          "roc_auc": {
+            "mean": 0.7987722509316537,
+            "std": 0.0045728641230807065
+          },
+          "catch_at_5": {
+            "mean": 0.2857142857142857,
+            "std": 0.008331597764568642
+          },
+          "precision_at_5": {
+            "mean": 0.054901960784313725,
+            "std": 0.0016009736880935803
+          },
+          "flagged_at_5": {
+            "mean": 510.0,
+            "std": 0.0
+          },
+          "caught_at_5": {
+            "mean": 28.0,
+            "std": 0.816496580927726
+          },
+          "false_alarms_at_5": {
+            "mean": 482.0,
+            "std": 0.816496580927726
+          },
+          "lift_at_5": {
+            "mean": 5.714285714285713,
+            "std": 0.16663195529137284
+          },
+          "catch_at_10": {
+            "mean": 0.5102040816326531,
+            "std": 0.0
+          },
+          "precision_at_10": {
+            "mean": 0.049019607843137254,
+            "std": 0.0
+          },
+          "flagged_at_10": {
+            "mean": 1020.0,
+            "std": 0.0
+          },
+          "caught_at_10": {
+            "mean": 50.0,
+            "std": 0.0
+          },
+          "false_alarms_at_10": {
+            "mean": 970.0,
+            "std": 0.0
+          },
+          "lift_at_10": {
+            "mean": 5.1020408163265305,
+            "std": 0.0
+          },
+          "catch_at_20": {
+            "mean": 0.6598639455782312,
+            "std": 0.012726725805353507
+          },
+          "precision_at_20": {
+            "mean": 0.03169934640522876,
+            "std": 0.0006113819259434548
+          },
+          "flagged_at_20": {
+            "mean": 2040.0,
+            "std": 0.0
+          },
+          "caught_at_20": {
+            "mean": 64.66666666666667,
+            "std": 1.247219128924647
+          },
+          "false_alarms_at_20": {
+            "mean": 1975.3333333333333,
+            "std": 1.247219128924647
+          },
+          "lift_at_20": {
+            "mean": 3.299319727891156,
+            "std": 0.06363362902676745
+          }
+        },
+        "daily": {
+          "days": {
+            "mean": 364.0,
+            "std": 0.0
+          },
+          "flagged": {
+            "mean": 1195.0,
+            "std": 0.0
+          },
+          "flagged_share": {
+            "mean": 0.11715686274509803,
+            "std": 1.3877787807814457e-17
+          },
+          "caught": {
+            "mean": 34.666666666666664,
+            "std": 0.4714045207910317
+          },
+          "random_expected_caught": {
+            "mean": 10.640698810812701,
+            "std": 0.0
+          },
+          "catch": {
+            "mean": 0.35374149659863946,
+            "std": 0.004810250212153391
+          },
+          "precision": {
+            "mean": 0.029009762900976288,
+            "std": 0.0003944807705364279
+          }
+        },
+        "per_seed": {
+          "42": {
+            "pooled": {
+              "average_precision": 0.048662559442267335,
+              "roc_auc": 0.7924511816209359,
+              "catch_at_5": 0.29591836734693877,
+              "precision_at_5": 0.056862745098039215,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 29.0,
+              "false_alarms_at_5": 481.0,
+              "lift_at_5": 5.918367346938775,
+              "catch_at_10": 0.5102040816326531,
+              "precision_at_10": 0.049019607843137254,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 50.0,
+              "false_alarms_at_10": 970.0,
+              "lift_at_10": 5.1020408163265305,
+              "catch_at_20": 0.673469387755102,
+              "precision_at_20": 0.03235294117647059,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 66.0,
+              "false_alarms_at_20": 1974.0,
+              "lift_at_20": 3.3673469387755097
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 35.0,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.35714285714285715,
+              "precision": 0.029288702928870293
+            }
+          },
+          "43": {
+            "pooled": {
+              "average_precision": 0.04530016237762755,
+              "roc_auc": 0.8007496999987879,
+              "catch_at_5": 0.2857142857142857,
+              "precision_at_5": 0.054901960784313725,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 28.0,
+              "false_alarms_at_5": 482.0,
+              "lift_at_5": 5.7142857142857135,
+              "catch_at_10": 0.5102040816326531,
+              "precision_at_10": 0.049019607843137254,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 50.0,
+              "false_alarms_at_10": 970.0,
+              "lift_at_10": 5.1020408163265305,
+              "catch_at_20": 0.6632653061224489,
+              "precision_at_20": 0.031862745098039214,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 65.0,
+              "false_alarms_at_20": 1975.0,
+              "lift_at_20": 3.3163265306122445
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 34.0,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.3469387755102041,
+              "precision": 0.028451882845188285
+            }
+          },
+          "44": {
+            "pooled": {
+              "average_precision": 0.04621686920321872,
+              "roc_auc": 0.8031158711752371,
+              "catch_at_5": 0.2755102040816326,
+              "precision_at_5": 0.052941176470588235,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 27.0,
+              "false_alarms_at_5": 483.0,
+              "lift_at_5": 5.5102040816326525,
+              "catch_at_10": 0.5102040816326531,
+              "precision_at_10": 0.049019607843137254,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 50.0,
+              "false_alarms_at_10": 970.0,
+              "lift_at_10": 5.1020408163265305,
+              "catch_at_20": 0.6428571428571429,
+              "precision_at_20": 0.030882352941176472,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 63.0,
+              "false_alarms_at_20": 1977.0,
+              "lift_at_20": 3.2142857142857144
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 35.0,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.35714285714285715,
+              "precision": 0.029288702928870293
+            }
+          }
+        }
+      }
+    },
+    "hist": {
+      "location_season": {
+        "pooled": {
+          "average_precision": {
+            "mean": 0.020679350377499833,
+            "std": 0.002825244852053363
+          },
+          "roc_auc": {
+            "mean": 0.6878628802540616,
+            "std": 0.01273508527046001
+          },
+          "catch_at_5": {
+            "mean": 0.1496598639455782,
+            "std": 0.04588686245997293
+          },
+          "precision_at_5": {
+            "mean": 0.02875816993464052,
+            "std": 0.00881747553152421
+          },
+          "flagged_at_5": {
+            "mean": 510.0,
+            "std": 0.0
+          },
+          "caught_at_5": {
+            "mean": 14.666666666666666,
+            "std": 4.496912521077347
+          },
+          "false_alarms_at_5": {
+            "mean": 495.3333333333333,
+            "std": 4.4969125210773475
+          },
+          "lift_at_5": {
+            "mean": 2.9931972789115644,
+            "std": 0.9177372491994586
+          },
+          "catch_at_10": {
+            "mean": 0.23513479465860418,
+            "std": 0.06572348749457
+          },
+          "precision_at_10": {
+            "mean": 0.02259138223190511,
+            "std": 0.0063146095828116285
+          },
+          "flagged_at_10": {
+            "mean": 1020.0,
+            "std": 0.0
+          },
+          "caught_at_10": {
+            "mean": 23.043209876543212,
+            "std": 6.440901774467862
+          },
+          "false_alarms_at_10": {
+            "mean": 996.9567901234568,
+            "std": 6.4409017744678465
+          },
+          "lift_at_10": {
+            "mean": 2.3513479465860416,
+            "std": 0.6572348749456999
+          },
+          "catch_at_20": {
+            "mean": 0.41496598639455784,
+            "std": 0.00481025021215339
+          },
+          "precision_at_20": {
+            "mean": 0.01993464052287582,
+            "std": 0.00023108064744658497
+          },
+          "flagged_at_20": {
+            "mean": 2040.0,
+            "std": 0.0
+          },
+          "caught_at_20": {
+            "mean": 40.666666666666664,
+            "std": 0.4714045207910317
+          },
+          "false_alarms_at_20": {
+            "mean": 1999.3333333333333,
+            "std": 0.4714045207910317
+          },
+          "lift_at_20": {
+            "mean": 2.0748299319727894,
+            "std": 0.024051251060766898
+          }
+        },
+        "daily": {
+          "days": {
+            "mean": 364.0,
+            "std": 0.0
+          },
+          "flagged": {
+            "mean": 1195.0,
+            "std": 0.0
+          },
+          "flagged_share": {
+            "mean": 0.11715686274509803,
+            "std": 1.3877787807814457e-17
+          },
+          "caught": {
+            "mean": 19.307834657939846,
+            "std": 1.231506399191526
+          },
+          "random_expected_caught": {
+            "mean": 10.640698810812701,
+            "std": 0.0
+          },
+          "catch": {
+            "mean": 0.1970187209993862,
+            "std": 0.012566391828484957
+          },
+          "precision": {
+            "mean": 0.016157183814175604,
+            "std": 0.0010305492880263814
+          }
+        },
+        "per_seed": {
+          "42": {
+            "pooled": {
+              "average_precision": 0.024528066765710108,
+              "roc_auc": 0.705208404882444,
+              "catch_at_5": 0.21428571428571427,
+              "precision_at_5": 0.041176470588235294,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 21.0,
+              "false_alarms_at_5": 489.0,
+              "lift_at_5": 4.285714285714286,
+              "catch_at_10": 0.32653061224489793,
+              "precision_at_10": 0.03137254901960784,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 32.0,
+              "false_alarms_at_10": 988.0,
+              "lift_at_10": 3.265306122448979,
+              "catch_at_20": 0.41836734693877553,
+              "precision_at_20": 0.020098039215686276,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 41.0,
+              "false_alarms_at_20": 1999.0,
+              "lift_at_20": 2.0918367346938775
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 21.041666666666664,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.21471088435374147,
+              "precision": 0.017608089260808923
+            }
+          },
+          "43": {
+            "pooled": {
+              "average_precision": 0.017825718631945882,
+              "roc_auc": 0.6833881146994534,
+              "catch_at_5": 0.11224489795918367,
+              "precision_at_5": 0.021568627450980392,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 11.0,
+              "false_alarms_at_5": 499.0,
+              "lift_at_5": 2.2448979591836733,
+              "catch_at_10": 0.17479213907785338,
+              "precision_at_10": 0.016793754538852578,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 17.12962962962963,
+              "false_alarms_at_10": 1002.8703703703703,
+              "lift_at_10": 1.7479213907785336,
+              "catch_at_20": 0.41836734693877553,
+              "precision_at_20": 0.020098039215686276,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 41.0,
+              "false_alarms_at_20": 1999.0,
+              "lift_at_20": 2.0918367346938775
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 18.29850397381954,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.186719428304281,
+              "precision": 0.01531255562662723
+            }
+          },
+          "44": {
+            "pooled": {
+              "average_precision": 0.019684265734843512,
+              "roc_auc": 0.6749921211802876,
+              "catch_at_5": 0.12244897959183673,
+              "precision_at_5": 0.023529411764705882,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 12.0,
+              "false_alarms_at_5": 498.0,
+              "lift_at_5": 2.4489795918367343,
+              "catch_at_10": 0.20408163265306123,
+              "precision_at_10": 0.0196078431372549,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 20.0,
+              "false_alarms_at_10": 1000.0,
+              "lift_at_10": 2.0408163265306123,
+              "catch_at_20": 0.40816326530612246,
+              "precision_at_20": 0.0196078431372549,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 40.0,
+              "false_alarms_at_20": 2000.0,
+              "lift_at_20": 2.0408163265306123
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 18.583333333333332,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.18962585034013604,
+              "precision": 0.015550906555090654
+            }
+          }
+        }
+      },
+      "terrain_land_cover": {
+        "pooled": {
+          "average_precision": {
+            "mean": 0.038803037363923217,
+            "std": 0.0011298375154281373
+          },
+          "roc_auc": {
+            "mean": 0.777949102824658,
+            "std": 0.005382704282579598
+          },
+          "catch_at_5": {
+            "mean": 0.2687074829931973,
+            "std": 0.004810250212153364
+          },
+          "precision_at_5": {
+            "mean": 0.05163398692810458,
+            "std": 0.0009243225897863366
+          },
+          "flagged_at_5": {
+            "mean": 510.0,
+            "std": 0.0
+          },
+          "caught_at_5": {
+            "mean": 26.333333333333332,
+            "std": 0.4714045207910317
+          },
+          "false_alarms_at_5": {
+            "mean": 483.6666666666667,
+            "std": 0.4714045207910317
+          },
+          "lift_at_5": {
+            "mean": 5.374149659863946,
+            "std": 0.09620500424306759
+          },
+          "catch_at_10": {
+            "mean": 0.4115646258503401,
+            "std": 0.025453451610707094
+          },
+          "precision_at_10": {
+            "mean": 0.03954248366013072,
+            "std": 0.0024455277037738177
+          },
+          "flagged_at_10": {
+            "mean": 1020.0,
+            "std": 0.0
+          },
+          "caught_at_10": {
+            "mean": 40.333333333333336,
+            "std": 2.494438257849294
+          },
+          "false_alarms_at_10": {
+            "mean": 979.6666666666666,
+            "std": 2.494438257849294
+          },
+          "lift_at_10": {
+            "mean": 4.115646258503401,
+            "std": 0.25453451610707095
+          },
+          "catch_at_20": {
+            "mean": 0.6326530612244898,
+            "std": 0.008331597764568642
+          },
+          "precision_at_20": {
+            "mean": 0.0303921568627451,
+            "std": 0.00040024342202339507
+          },
+          "flagged_at_20": {
+            "mean": 2040.0,
+            "std": 0.0
+          },
+          "caught_at_20": {
+            "mean": 62.0,
+            "std": 0.816496580927726
+          },
+          "false_alarms_at_20": {
+            "mean": 1978.0,
+            "std": 0.816496580927726
+          },
+          "lift_at_20": {
+            "mean": 3.1632653061224487,
+            "std": 0.0416579888228433
+          }
+        },
+        "daily": {
+          "days": {
+            "mean": 364.0,
+            "std": 0.0
+          },
+          "flagged": {
+            "mean": 1195.0,
+            "std": 0.0
+          },
+          "flagged_share": {
+            "mean": 0.11715686274509803,
+            "std": 1.3877787807814457e-17
+          },
+          "caught": {
+            "mean": 29.166666666666668,
+            "std": 0.6236095644623235
+          },
+          "random_expected_caught": {
+            "mean": 10.640698810812701,
+            "std": 0.0
+          },
+          "catch": {
+            "mean": 0.2976190476190476,
+            "std": 0.006363362902676778
+          },
+          "precision": {
+            "mean": 0.024407252440725242,
+            "std": 0.000521849007918262
+          }
+        },
+        "per_seed": {
+          "42": {
+            "pooled": {
+              "average_precision": 0.04029852800649198,
+              "roc_auc": 0.7796021398066255,
+              "catch_at_5": 0.2653061224489796,
+              "precision_at_5": 0.050980392156862744,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 26.0,
+              "false_alarms_at_5": 484.0,
+              "lift_at_5": 5.3061224489795915,
+              "catch_at_10": 0.4387755102040816,
+              "precision_at_10": 0.04215686274509804,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 43.0,
+              "false_alarms_at_10": 977.0,
+              "lift_at_10": 4.387755102040816,
+              "catch_at_20": 0.6326530612244898,
+              "precision_at_20": 0.030392156862745098,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 62.0,
+              "false_alarms_at_20": 1978.0,
+              "lift_at_20": 3.163265306122449
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 30.0,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.30612244897959184,
+              "precision": 0.02510460251046025
+            }
+          },
+          "43": {
+            "pooled": {
+              "average_precision": 0.0375680241282476,
+              "roc_auc": 0.7706874573230599,
+              "catch_at_5": 0.2653061224489796,
+              "precision_at_5": 0.050980392156862744,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 26.0,
+              "false_alarms_at_5": 484.0,
+              "lift_at_5": 5.3061224489795915,
+              "catch_at_10": 0.37755102040816324,
+              "precision_at_10": 0.03627450980392157,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 37.0,
+              "false_alarms_at_10": 983.0,
+              "lift_at_10": 3.775510204081632,
+              "catch_at_20": 0.6224489795918368,
+              "precision_at_20": 0.029901960784313727,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 61.0,
+              "false_alarms_at_20": 1979.0,
+              "lift_at_20": 3.1122448979591835
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 28.5,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.29081632653061223,
+              "precision": 0.02384937238493724
+            }
+          },
+          "44": {
+            "pooled": {
+              "average_precision": 0.038542559957030056,
+              "roc_auc": 0.7835577113442883,
+              "catch_at_5": 0.2755102040816326,
+              "precision_at_5": 0.052941176470588235,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 27.0,
+              "false_alarms_at_5": 483.0,
+              "lift_at_5": 5.5102040816326525,
+              "catch_at_10": 0.41836734693877553,
+              "precision_at_10": 0.04019607843137255,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 41.0,
+              "false_alarms_at_10": 979.0,
+              "lift_at_10": 4.183673469387755,
+              "catch_at_20": 0.6428571428571429,
+              "precision_at_20": 0.030882352941176472,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 63.0,
+              "false_alarms_at_20": 1977.0,
+              "lift_at_20": 3.2142857142857144
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 29.0,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.29591836734693877,
+              "precision": 0.024267782426778243
+            }
+          }
+        }
+      },
+      "terrain_land_cover_stations": {
+        "pooled": {
+          "average_precision": {
+            "mean": 0.04565519216105512,
+            "std": 0.0015600621528575268
+          },
+          "roc_auc": {
+            "mean": 0.7959022056654774,
+            "std": 0.008804881912103537
+          },
+          "catch_at_5": {
+            "mean": 0.30612244897959184,
+            "std": 0.008331597764568642
+          },
+          "precision_at_5": {
+            "mean": 0.0588235294117647,
+            "std": 0.0016009736880935803
+          },
+          "flagged_at_5": {
+            "mean": 510.0,
+            "std": 0.0
+          },
+          "caught_at_5": {
+            "mean": 30.0,
+            "std": 0.816496580927726
+          },
+          "false_alarms_at_5": {
+            "mean": 480.0,
+            "std": 0.816496580927726
+          },
+          "lift_at_5": {
+            "mean": 6.122448979591837,
+            "std": 0.16663195529137284
+          },
+          "catch_at_10": {
+            "mean": 0.46258503401360546,
+            "std": 0.034687207575461135
+          },
+          "precision_at_10": {
+            "mean": 0.044444444444444446,
+            "std": 0.003332692492544304
+          },
+          "flagged_at_10": {
+            "mean": 1020.0,
+            "std": 0.0
+          },
+          "caught_at_10": {
+            "mean": 45.333333333333336,
+            "std": 3.39934634239519
+          },
+          "false_alarms_at_10": {
+            "mean": 974.6666666666666,
+            "std": 3.39934634239519
+          },
+          "lift_at_10": {
+            "mean": 4.625850340136054,
+            "std": 0.34687207575461126
+          },
+          "catch_at_20": {
+            "mean": 0.673469387755102,
+            "std": 0.0
+          },
+          "precision_at_20": {
+            "mean": 0.03235294117647059,
+            "std": 0.0
+          },
+          "flagged_at_20": {
+            "mean": 2040.0,
+            "std": 0.0
+          },
+          "caught_at_20": {
+            "mean": 66.0,
+            "std": 0.0
+          },
+          "false_alarms_at_20": {
+            "mean": 1974.0,
+            "std": 0.0
+          },
+          "lift_at_20": {
+            "mean": 3.3673469387755097,
+            "std": 0.0
+          }
+        },
+        "daily": {
+          "days": {
+            "mean": 364.0,
+            "std": 0.0
+          },
+          "flagged": {
+            "mean": 1195.0,
+            "std": 0.0
+          },
+          "flagged_share": {
+            "mean": 0.11715686274509803,
+            "std": 1.3877787807814457e-17
+          },
+          "caught": {
+            "mean": 30.166666666666668,
+            "std": 0.8498365855987975
+          },
+          "random_expected_caught": {
+            "mean": 10.640698810812701,
+            "std": 0.0
+          },
+          "catch": {
+            "mean": 0.3078231292517007,
+            "std": 0.008671801893865289
+          },
+          "precision": {
+            "mean": 0.02524407252440725,
+            "std": 0.0007111603226768175
+          }
+        },
+        "per_seed": {
+          "42": {
+            "pooled": {
+              "average_precision": 0.04760609978385647,
+              "roc_auc": 0.806539117329767,
+              "catch_at_5": 0.3163265306122449,
+              "precision_at_5": 0.060784313725490195,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 31.0,
+              "false_alarms_at_5": 479.0,
+              "lift_at_5": 6.326530612244898,
+              "catch_at_10": 0.5102040816326531,
+              "precision_at_10": 0.049019607843137254,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 50.0,
+              "false_alarms_at_10": 970.0,
+              "lift_at_10": 5.1020408163265305,
+              "catch_at_20": 0.673469387755102,
+              "precision_at_20": 0.03235294117647059,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 66.0,
+              "false_alarms_at_20": 1974.0,
+              "lift_at_20": 3.3673469387755097
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 30.5,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.3112244897959184,
+              "precision": 0.025523012552301255
+            }
+          },
+          "43": {
+            "pooled": {
+              "average_precision": 0.045572016594732374,
+              "roc_auc": 0.7849774140501578,
+              "catch_at_5": 0.30612244897959184,
+              "precision_at_5": 0.058823529411764705,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 30.0,
+              "false_alarms_at_5": 480.0,
+              "lift_at_5": 6.122448979591836,
+              "catch_at_10": 0.42857142857142855,
+              "precision_at_10": 0.041176470588235294,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 42.0,
+              "false_alarms_at_10": 978.0,
+              "lift_at_10": 4.285714285714286,
+              "catch_at_20": 0.673469387755102,
+              "precision_at_20": 0.03235294117647059,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 66.0,
+              "false_alarms_at_20": 1974.0,
+              "lift_at_20": 3.3673469387755097
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 31.0,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.3163265306122449,
+              "precision": 0.02594142259414226
+            }
+          },
+          "44": {
+            "pooled": {
+              "average_precision": 0.0437874601045765,
+              "roc_auc": 0.7961900856165075,
+              "catch_at_5": 0.29591836734693877,
+              "precision_at_5": 0.056862745098039215,
+              "flagged_at_5": 510.0,
+              "caught_at_5": 29.0,
+              "false_alarms_at_5": 481.0,
+              "lift_at_5": 5.918367346938775,
+              "catch_at_10": 0.4489795918367347,
+              "precision_at_10": 0.043137254901960784,
+              "flagged_at_10": 1020.0,
+              "caught_at_10": 44.0,
+              "false_alarms_at_10": 976.0,
+              "lift_at_10": 4.489795918367347,
+              "catch_at_20": 0.673469387755102,
+              "precision_at_20": 0.03235294117647059,
+              "flagged_at_20": 2040.0,
+              "caught_at_20": 66.0,
+              "false_alarms_at_20": 1974.0,
+              "lift_at_20": 3.3673469387755097
+            },
+            "daily": {
+              "days": 364,
+              "flagged": 1195,
+              "flagged_share": 0.11715686274509804,
+              "caught": 29.0,
+              "random_expected_caught": 10.640698810812701,
+              "catch": 0.29591836734693877,
+              "precision": 0.024267782426778243
+            }
+          }
+        }
+      }
+    }
+  }
+}
