@@ -34,7 +34,6 @@ src/
   train_mlp_watchlist.py     # Main model: tune the watch-list MLP on earlier years, score 2020
   rank_forward_baselines.py  # Reference models (logistic, forest, gradient boosting) in the same replay
   rank_eval.py               # Out-of-fold ranking evaluation (region/year/random folds) with region bootstrap
-  predictions.py / report.py # Save per-fire predictions and build the results report
   labels.py                  # Readable column names for plots and tables only
   evaluate.py                # Regression metrics (earlier work)
   models.py                  # Baseline classifiers (dummy, logistic, random forest)
@@ -47,7 +46,7 @@ notebooks/
   watchlist_results_summary.ipynb                 # All watch-list results in one place (reads results/)
   baseline_ranking_comparison.ipynb               # Reference models on the 2020 replay
   baseline_ranking_other_years.ipynb              # Reference models on other years and in cross-validation
-  baseline_model_performance.ipynb / model_comparison.ipynb / results.ipynb   # Earlier regression/classification work
+  baseline_model_performance.ipynb / model_comparison.ipynb   # Earlier regression/classification work
 docs/                        # data_dictionary.md, saved region split, ranking plan and report, classifier JSON
 results/                     # Result JSON (watch list and baselines) and summary_table.md
 figures/                     # Figures shown in the README and presentation
