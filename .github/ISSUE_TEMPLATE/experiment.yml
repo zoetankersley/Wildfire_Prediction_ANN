@@ -1,0 +1,92 @@
+name: Experiment
+description: Test an idea whose outcome is unknown, such as a new feature group, setting or model.
+title: "[Experiment] "
+labels: ["experiment"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        "It didn't work" is a valid result. Fill in **Results** in a comment when the experiment ends, then close the issue.
+
+        Project rules (see AGENTS.md): tune on earlier years or validation data only, never on the 2020 test year.
+        Fit preprocessing on training rows only. Report mean ± std over seeds next to the random-picking reference.
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What question does this experiment answer?
+      placeholder: Does adding the multi-cutoff outputs (10, 100, 5,000 acres) help the MLP catch more large fires?
+    validations:
+      required: true
+
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis
+      description: What do you expect, and why?
+      placeholder: A small gain, because the extra outputs give the network more large-ish fires to learn from than the ~1% that reach 1,000 acres.
+    validations:
+      required: true
+
+  - type: textarea
+    id: metric
+    attributes:
+      label: Metric and comparison
+      description: Which number decides the result, on which data, against what?
+      placeholder: Mean validation PR-AUC over the rolling folds (2017, 2018, 2019), 2 seeds, compared with the current frozen setting.
+    validations:
+      required: true
+
+  - type: textarea
+    id: plan
+    attributes:
+      label: Plan
+      description: The steps, in order. Keep it to a handful.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: Files and behavior the agent must not touch.
+      placeholder: |
+        - Don't score the 2020 test year while comparing settings.
+        - Don't change the reference models or their result files.
+    validations:
+      required: true
+
+  - type: input
+    id: planning-model
+    attributes:
+      label: Planning model
+      description: Tool and model used to plan this issue.
+      placeholder: Claude (claude.ai), Opus 5.5
+    validations:
+      required: true
+
+  - type: textarea
+    id: planning-chat
+    attributes:
+      label: Planning chat
+      description: A link to the chat, or a summary of the key prompts. Note any AI suggestion you changed or rejected, and why.
+    validations:
+      required: true
+
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+      description: Leave blank when opening. Fill in at the end, or post as a closing comment, with settings, numbers (mean ± std), result file and data SHA-256, and the conclusion.
+      placeholder: |
+        - Settings: ...
+        - Numbers: ...
+        - Result file and data hash: ...
+        - Conclusion and what we learned: ...
+    validations:
+      required: false

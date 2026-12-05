@@ -1,0 +1,22 @@
+name: Chore
+description: A small fix that needs no planning, such as a typo, a doc update or a dependency bump.
+title: "[Chore] "
+labels: ["chore"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should change?
+      placeholder: Fix the wrong default output path for the MLP runner in the README.
+    validations:
+      required: true
+
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of done
+      description: How the reviewer checks it.
+      placeholder: The README command matches the `--output` default in `src/train_mlp.py`.
+    validations:
+      required: true
