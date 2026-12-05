@@ -1,0 +1,74 @@
+name: Feature
+description: A planned code change, such as a new runner, model, plot or notebook.
+title: "[Feature] "
+labels: ["feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Plan this with a planning agent first, then fill in every field yourself.
+        If the plan needs more than about 5 steps, split it into several issues.
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should change, and why does the project need it?
+      placeholder: Add a script that computes permutation importance for the watch-list MLP, so the report can say which features matter most.
+    validations:
+      required: true
+
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of done
+      description: Concrete checks a reviewer can run. Name files, commands and expected output.
+      placeholder: |
+        - `python -m src.explain` runs from the repo root without errors.
+        - It writes `results/mlp_feature_importance.json` and one bar chart in `figures/`.
+        - The output JSON records the data SHA-256, git commit and seeds.
+    validations:
+      required: true
+
+  - type: textarea
+    id: plan
+    attributes:
+      label: Plan
+      description: The steps, in order. Keep it to a handful.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: Files and behavior the agent must not touch.
+      placeholder: |
+        - Don't change `src/data.py` feature lists or `docs/region_split_seed42.json`.
+        - Don't rerun or overwrite existing result JSON.
+    validations:
+      required: true
+
+  - type: input
+    id: planning-model
+    attributes:
+      label: Planning model
+      description: Tool and model used to plan this issue.
+      placeholder: Claude (claude.ai), Opus 5.5
+    validations:
+      required: true
+
+  - type: textarea
+    id: planning-chat
+    attributes:
+      label: Planning chat
+      description: A link to the chat, or a summary of the key prompts. Note any AI suggestion you changed or rejected, and why.
+      placeholder: |
+        - Asked for two ways to measure importance and their trade-offs. Chose permutation importance over SHAP because ...
+        - Rejected the suggestion to also retune the MLP: out of scope.
+    validations:
+      required: true
