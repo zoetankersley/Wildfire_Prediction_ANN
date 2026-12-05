@@ -1,96 +1,163 @@
-# Wildfire_Prediction_ANN
+# Wildfire Prediction ANN: a large-fire watch list
 
-Yay!
+Fewer than 1% of California wildfires reach 1,000 acres, but those fires cause most of the
+burned area. A model that predicts "small" for every fire is very accurate and never finds a
+large one. So this project asks a different question. Instead of *"how big will this fire get?"*,
+we ask *"which new fires should we watch first?"*
 
-## Large-fire watch list
+Each model gives every newly discovered fire a risk score. At the end of each discovery day,
+the riskiest 10% of that day's fires go on a **watch list**. We score a model by how many of the
+fires that later reached 1,000 acres were on its list.
 
-In a daily replay of 2020 California fires, the watch list flagged around 12%
-of fires and caught about 31 of the 98 that eventually reached 1,000 acres.
-Location and season alone caught about 21. Random review at the same budget
-would be expected to catch about 11. See the
-[replay results](docs/large_fire_ranking_results.md) for the setup and its limits.
+Our main model is a **neural network (MLP)** built with TensorFlow/Keras. Logistic regression,
+random forest and gradient boosting serve as reference models. They see the same fires and
+features and face the same test.
 
-Run with the audited parquet rebuilt using the current cleaning notebook.
+Data: the FPA FOD-Attributes wildfire records for California, 2016–2020 (43,561 fires).
+
+## Headline result: 2020 daily replay
+
+Every model trains on fires discovered in 2016–2018. 2019 is skipped as a gap. The model then
+scores the 10,200 fires discovered in 2020, one day at a time. At the end of each day it flags
+the top 10% of that day's fires, rounded up. That comes to 1,195 flags over the year (11.7%).
+Of the 2020 fires, 98 eventually reached 1,000 acres.
+
+All models use every feature group: location and season, terrain and land cover, and nearby
+fire-station counts.
+
+| Model | Large fires caught (of 98) | Share caught | About 1 in N flags is a large fire | PR-AUC | ROC-AUC |
+|---|---:|---:|---:|---:|---:|
+| Random picking (expected) | 10.6 | 11% | 112 | 0.010 | 0.500 |
+| **Neural network (MLP)** | **26.7 ± 2.2** | **27%** | **45** | **0.031** | **0.772** |
+| Logistic regression | 27.0 ± 0.0 | 28% | 44 | 0.027 | 0.769 |
+| Gradient boosting | 30.2 ± 0.8 | 31% | 40 | 0.046 | 0.796 |
+| Random forest | 34.7 ± 0.5 | 35% | 34 | 0.047 | 0.799 |
+
+The ± is the standard deviation over training seeds: 10 seeds for the MLP, 3 for the other
+models. It does not include sampling noise from having only 98 large fires. PR-AUC and ROC-AUC
+rank all 2020 fires at once and ignore the daily rule. With no skill, PR-AUC equals the share of
+large fires (about 0.010).
+
+**What this shows**
+
+- The MLP flags about 12% of fires and catches about 2.5 times as many large fires as random
+  review at the same budget.
+- On this test the MLP ties logistic regression. It catches fewer large fires than the two tree
+  models, about 8 fewer than the random forest. Among the reference models, the random forest also
+  led in most other test years and in cross-validation (see
+  [baseline_ranking_other_years.ipynb](notebooks/baseline_ranking_other_years.ipynb)). The MLP has
+  not been run on those checks yet.
+- Terrain and land cover give the MLP its biggest gain, from about 15 to 25 large fires caught.
+  Fire-station counts add about one more.
+
+| Features (each row adds to the one above) | MLP | Logistic | Random forest | Gradient boosting |
+|---|---:|---:|---:|---:|
+| Location and season | 14.6 ± 2.9 | 15.0 | 29.7 ± 1.9 | 19.3 ± 1.2 |
+| + terrain and land cover | 25.4 ± 2.2 | 21.0 | 27.7 ± 1.2 | 29.2 ± 0.6 |
+| + nearby fire-station counts | 26.7 ± 2.2 | 27.0 | 34.7 ± 0.5 | 30.2 ± 0.8 |
+
+Values are large fires caught out of 98 on the 2020 daily watch list.
+
+**Limits**
+
+- **One test year with few large fires.** 2020 was an extreme fire year. A gap of a few fires
+  between models is too close to call.
+- **Historical replay.** Each day uses every recorded discovery for that day. Some 2020 fires lie
+  in regions that also appear in training. The landscape and fire-station data come from one
+  snapshot, which still needs to be checked against what was known in 2020. Live use would need
+  timestamped incoming reports.
+- **Tuning differs.** The MLP was tuned on earlier years. The tree models use default settings.
+- **Watch list, not a detector.** Most flagged fires stay small.
+
+[watchlist_results_summary.ipynb](notebooks/watchlist_results_summary.ipynb) collects all of these
+results in one place, with charts.
+
+## The MLP watch-list model
+
+Code: [src/train_mlp_watchlist.py](src/train_mlp_watchlist.py). Results:
+[results/large_fire_ranking_mlp.json](results/large_fire_ranking_mlp.json).
+
+- **Target:** a binary label, fire reached at least 1,000 acres. The network outputs a risk score
+  used only to rank fires. Some candidate settings also learn the 10, 100 and 5,000-acre cutoffs
+  as extra outputs, and still rank by the 1,000-acre output.
+- **Inputs:** discovery location and season, terrain, land cover, and counts of nearby fire
+  stations. Full-day weather, weather normals, satellite greenness and owner metadata are left
+  out, because they may not be known when a fire is discovered.
+- **Preprocessing:** median imputation and scaling, fitted on training fires only.
+- **Tuning (never on 2020):** each setting trains on earlier years and is scored on the next year
+  (2016 → 2017, 2016–17 → 2018, 2016–18 → 2019). Together these years hold about 176 large fires,
+  compared with 34 in 2019 alone. We tried a starting setting plus 13 named one-at-a-time changes (class weights,
+  epochs, width, depth, dropout, weight decay, quantile scaling, multi-cutoff outputs) plus 24
+  seeded random settings. The setting with the best mean validation PR-AUC was frozen.
+- **Selected setting:** one hidden layer of 64 ReLU units, dropout 0.2, weight decay 0.01,
+  learning rate 3e-4, batch size 512, 20 epochs, balanced class weights, and a single 1,000-acre
+  output.
+- **Final runs:** the frozen setting trains on 2016–2018 with 10 seeds (42–51) for each feature
+  group and scores 2020 once.
+
+## Reproducing the results
+
+Run everything from the repository root. Python 3.13 works with TensorFlow on Apple Silicon.
 
 ```sh
-OMP_NUM_THREADS=1 python -m src.rank_forward
-```
-
-## MLP regression and feature ablation
-
-The MLP uses TensorFlow/Keras. From the repository root, use a Python
-environment supported by TensorFlow (for example, Python 3.13 on Apple
-Silicon) to install the dependencies and run the experiment:
-
-```sh
+python -m venv .venv && source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m src.train_mlp
+
+OMP_NUM_THREADS=1 python -m src.train_mlp_watchlist      # MLP: tune, then score 2020 (about 6 min)
+OMP_NUM_THREADS=1 python -m src.rank_forward_baselines   # logistic, random forest, gradient boosting (about 30 s)
+OMP_NUM_THREADS=1 python -m src.rank_forward             # gradient-boosting replay by feature group
+
+# Quick check of the MLP runner:
+python -m src.train_mlp_watchlist --random-trials 0 --val-seeds 42 --seeds 42 43
 ```
 
-Results are saved to `mlp_results.json` in the repository root by default. Pass `--output` to
-save them somewhere else.
+Then re-run [watchlist_results_summary.ipynb](notebooks/watchlist_results_summary.ipynb) to refresh
+the tables and charts.
 
-Useful flags: `--seeds 42 43 44` (training seeds), `--random-trials 20`
-(random-search configs), `--max-epochs`, `--patience`. For a quick check use
-`--random-trials 0 --seeds 42`.
+### Data
 
-Both runners default to `data/clean_ca_2016_2020_audited.parquet`. To build it,
-place one raw CSV per year from 2016 through 2020 under `data/`, using names
-such as `2020_FPA_FOD_cons.csv`, and run `notebooks/data_cleaning.ipynb`.
-The notebook checks year coverage, unique fire IDs, and the saved regional
-split before writing the new file. Each runner records the input SHA-256 and
-feature lists. Use the same file for fresh baseline and MLP results.
+The runners read `data/clean_ca_2016_2020_audited.parquet`. To build it, place one raw CSV per
+year from 2016 through 2020 under `data/`, named like `2020_FPA_FOD_cons.csv`, and run
+[data_cleaning.ipynb](notebooks/data_cleaning.ipynb). The notebook checks year coverage, unique
+fire IDs and the saved regional split before writing the file. Data files are git-ignored.
+Every runner records the input file's SHA-256 and its feature lists, so results from different
+runs can be checked against each other. [docs/data_dictionary.md](docs/data_dictionary.md)
+describes each column.
 
-### Method
+## Repository guide
 
-- **Target:** `log1p(FIRE_SIZE)`. Acre-scale errors use inverse-transformed
-  predictions clipped at zero.
-- **Split:** the regional split from `split(df, seed=42)`, the same one saved in
-  `docs/region_split_seed42.json`. Whole regions are held out. The runner checks
-  its regions against that file and fails if they differ. Median imputation and
-  scaling use training rows only.
-- **Network:** input, two ReLU hidden layers (64, 32), one output. AdamW, MSE
-  loss (Huber also tried), early stopping on validation log RMSE with the best
-  epoch's weights restored.
-- **Ablation:** Model 1 weather, Model 2 weather + vegetation, Model 3 weather +
-  vegetation + geography.
-- **Tuning:** done on Model 3 with the first seed, using validation data only.
-  Nine named one-at-a-time variations (loss, width, depth, learning rate,
-  batch size, dropout, weight decay, batch norm) plus a seeded random search over
-  width, depth (1-4), learning rate, batch size, loss, dropout, weight decay and
-  batch norm. The config with the lowest validation log RMSE is frozen.
-- **Final runs:** Models 1-3 each train with the frozen config over several
-  seeds. Held-out metrics are reported as mean and standard deviation.
-- **Reference:** the JSON also holds the metrics of predicting the training mean,
-  which any model must beat.
-- **Reproducibility:** `mlp_results.json` stores seeds, every config, the
-  data hash, git commit, package versions, feature lists, per-epoch histories
-  and metrics. Runs use deterministic algorithms and one CPU thread.
+| Path | What it holds |
+|---|---|
+| [src/train_mlp_watchlist.py](src/train_mlp_watchlist.py) | Main model: tune and run the MLP watch list |
+| [src/rank_forward.py](src/rank_forward.py) | The 2020 daily replay and the daily top-10% review rule |
+| [src/rank_forward_baselines.py](src/rank_forward_baselines.py) | Reference models in the same replay |
+| [src/rank_eval.py](src/rank_eval.py) | Out-of-fold ranking evaluation (region, year or random folds) with a region bootstrap |
+| [src/data.py](src/data.py) | Paths, feature groups, splits and preprocessing |
+| [notebooks/watchlist_results_summary.ipynb](notebooks/watchlist_results_summary.ipynb) | All watch-list results in one place |
+| [notebooks/baseline_ranking_comparison.ipynb](notebooks/baseline_ranking_comparison.ipynb) | Reference models on the 2020 replay |
+| [notebooks/baseline_ranking_other_years.ipynb](notebooks/baseline_ranking_other_years.ipynb) | Reference models on other test years and in cross-validation |
+| [docs/large_fire_ranking_results.md](docs/large_fire_ranking_results.md) | Short report on the gradient-boosting replay |
+| [docs/large_fire_ranking_plan.md](docs/large_fire_ranking_plan.md) | Original work plan and exploration numbers |
+| [results/](results/) | Saved result JSON and the summary table |
+| [notebooks/eda.ipynb](notebooks/eda.ipynb), [figures/](figures/) | Exploratory data analysis |
 
-### Regression results
+## Earlier work: size regression and size-class classification
 
-The regression runner writes held-out log RMSE (mean ± std over seeds) for
-each model and the mean-predictor reference to `mlp_results.json`.
+The project began by predicting fire size directly. We dropped that framing because large fires
+are so rare: accuracy and macro F1 reward models that get small fires right and say little about
+finding large ones. The code and results are kept for reference.
 
-## Baseline models
+- **Regression:** an MLP predicts `log1p(FIRE_SIZE)` on the saved regional split
+  (`docs/region_split_seed42.json`), scored by held-out log RMSE.
+  Run `python -m src.train_mlp` (writes `mlp_results.json`).
+- **Classification:** an MLP predicts the size class (A, B, C, D-E, F-G), scored by macro F1 and
+  balanced accuracy. Run
+  `python -m src.train_mlp_classifier --output docs/mlp_classifier_results.json`.
+- **Baselines for both tasks:** mean, median, linear regression and random forest for regression.
+  Majority class, logistic regression and random forest for classification. Run
+  `python -m src.train_baselines --output results/baselines.json`.
+  [model_comparison.ipynb](notebooks/model_comparison.ipynb) compares them with the MLPs.
 
-Use the same Parquet path for the baselines and the MLP to compare scores on
-identical rows and features.
-
-```sh
-python -m src.train_baselines
-```
-
-The runner fits all baselines on the training split for each of the three MLP
-feature groups and reports validation and held-out test scores.
-
-- Regression uses the training mean, training median, linear regression, and
-  random forest. Compare log RMSE with the MLP, using the same feature group.
-- Classification uses the training majority class, logistic regression, and
-  random forest. It reports accuracy, balanced accuracy, and macro F1.
-  The default is the project's `TARGET` label, which merges D/E and F/G.
-  Pass `--classification-target FIRE_SIZE_CLASS` for the seven NWCG classes.
-
-Results print as JSON. Pass `--output` with a path to save them. The report
-includes the input hash, regional split, and feature lists for comparison with
-the MLP report.
+These runs use three feature groups from `src/data.py`: weather, weather plus vegetation, and all
+features. They record the data hash, split, config, git commit and package versions in their
+output JSON.
