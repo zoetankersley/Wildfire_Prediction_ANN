@@ -13,7 +13,8 @@ Our main model is a **neural network (MLP)** built with TensorFlow/Keras. Logist
 random forest and gradient boosting serve as reference models. They see the same fires and
 features and face the same test.
 
-Data: the FPA FOD-Attributes wildfire records for California, 2016–2020 (43,561 fires).
+Data: the FPA FOD-Attributes wildfire records for California, 2016–2020 (43,561 fires). See
+[References](#references) for the data sources.
 
 ## Headline result: 2020 daily replay
 
@@ -161,3 +162,33 @@ finding large ones. The code and results are kept for reference.
 These runs use three feature groups from `src/data.py`: weather, weather plus vegetation, and all
 features. They record the data hash, split, config, git commit and package versions in their
 output JSON.
+
+## References
+
+**Data**
+
+- Pourmohamad, Y., Abatzoglou, J. T., Belval, E. J., et al. (2024). Physical, social, and
+  biological attributes for improved understanding and prediction of wildfires: FPA FOD-Attributes
+  dataset. *Earth System Science Data*, 16, 3045–3060. <https://doi.org/10.5194/essd-16-3045-2024>
+- Pourmohamad, Y., et al. (2023). FPA FOD-Attributes dataset [Data set]. Zenodo.
+  <https://doi.org/10.5281/zenodo.8381129>
+- Short, K. C. (2022). *Spatial wildfire occurrence data for the United States, 1992–2020
+  [FPA_FOD_20221014]* (6th ed.). Forest Service Research Data Archive.
+  <https://doi.org/10.2737/RDS-2013-0009.6>
+  (FPA FOD-Attributes builds on this database). If the Forest Service site blocks the request,
+  the same edition is on Ag Data Commons:
+  <https://agdatacommons.nal.usda.gov/articles/dataset/Spatial_wildfire_occurrence_data_for_the_United_States_1992-2011_FPA_FOD_20130422_1st_edition/27005818/6>
+
+**Definitions**
+
+- National Wildfire Coordinating Group. Size class of fire. *NWCG Glossary of Wildland Fire*
+  (PMS 205). <https://www.nwcg.gov/publications/pms205/nwcg-glossary-of-wildland-fire-pms-205/size-class-of-fire>.
+  Source of the A–G size classes and the 1,000-acre (class F) cutoff.
+
+**Software**
+
+- Abadi, M., et al. (2015). TensorFlow: Large-scale machine learning on heterogeneous systems.
+  <https://www.tensorflow.org>
+- Chollet, F., et al. (2015). Keras. <https://keras.io>
+- Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine
+  Learning Research*, 12, 2825–2830.
