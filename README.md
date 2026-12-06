@@ -120,9 +120,10 @@ the tables and charts.
 
 ### Data
 
-The runners read `data/clean_ca_2016_2020_audited.parquet`. To build it, place one raw CSV per
-year from 2016 through 2020 under `data/`, named like `2020_FPA_FOD_cons.csv`, and run
-[data_cleaning.ipynb](notebooks/data_cleaning.ipynb). The notebook checks year coverage, unique
+The runners read `data/clean_ca_2016_2020_audited.parquet`. To build it, download the five
+yearly files `2016_FPA_FOD_cons.csv` through `2020_FPA_FOD_cons.csv` (about 0.9 GB in total) from
+the [FPA FOD-Attributes Zenodo record](https://zenodo.org/records/8381129), put them under
+`data/` with their names unchanged, and run [data_cleaning.ipynb](notebooks/data_cleaning.ipynb). The notebook checks year coverage, unique
 fire IDs and the saved regional split before writing the file. Data files are git-ignored.
 Every runner records the input file's SHA-256 and its feature lists, so results from different
 runs can be checked against each other. [docs/data_dictionary.md](docs/data_dictionary.md)
