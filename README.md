@@ -169,23 +169,24 @@ output JSON.
 
 - Pourmohamad, Y., Abatzoglou, J. T., Belval, E. J., et al. (2024). Physical, social, and
   biological attributes for improved understanding and prediction of wildfires: FPA FOD-Attributes
-  dataset. *Earth System Science Data*, 16, 3045–3060. https://doi.org/10.5194/essd-16-3045-2024
+  dataset. *Earth System Science Data*, 16, 3045–3060. <https://doi.org/10.5194/essd-16-3045-2024>
 - Pourmohamad, Y., et al. (2023). FPA FOD-Attributes dataset [Data set]. Zenodo.
-  https://doi.org/10.5281/zenodo.8381129
+  <https://doi.org/10.5281/zenodo.8381129>
 - Short, K. C. (2022). *Spatial wildfire occurrence data for the United States, 1992–2020
   [FPA_FOD_20221014]* (6th ed.). Forest Service Research Data Archive.
-  https://doi.org/10.2737/RDS-2013-0009.6. FPA FOD-Attributes builds on this database.
+  <https://doi.org/10.2737/RDS-2013-0009.6>
+  (FPA FOD-Attributes builds on this database).
 
 **Definitions**
 
 - National Wildfire Coordinating Group. Size class of fire. *NWCG Glossary of Wildland Fire*
-  (PMS 205). https://www.nwcg.gov/publications/pms205/nwcg-glossary-of-wildland-fire-pms-205/size-class-of-fire.
+  (PMS 205). <https://www.nwcg.gov/publications/pms205/nwcg-glossary-of-wildland-fire-pms-205/size-class-of-fire>.
   Source of the A–G size classes and the 1,000-acre (class F) cutoff.
 
 **Software**
 
 - Abadi, M., et al. (2015). TensorFlow: Large-scale machine learning on heterogeneous systems.
-  https://www.tensorflow.org
-- Chollet, F., et al. (2015). Keras. https://keras.io
+  <https://www.tensorflow.org>
+- Chollet, F., et al. (2015). Keras. <https://keras.io>
 - Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine
   Learning Research*, 12, 2825–2830.
