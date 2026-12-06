@@ -40,7 +40,6 @@ src/
   mlp.py / train_mlp.py      # Earlier work: MLP regressor and its runner
   mlp_classifier.py / train_mlp_classifier.py   # Earlier work: MLP size-class classifier and its runner
   train_baselines.py         # Earlier work: regression and classification baselines
-  explain.py                 # Empty placeholder for explainability work
 notebooks/
   data_cleaning -> data_splitting -> eda          # Build the data and explore it
   watchlist_results_summary.ipynb                 # All watch-list results in one place (reads results/)
