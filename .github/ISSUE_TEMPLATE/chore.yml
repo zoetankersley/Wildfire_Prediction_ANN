@@ -20,3 +20,42 @@ body:
       placeholder: The README command matches the `--output` default in `src/train_mlp.py`.
     validations:
       required: true
+
+  - type: textarea
+    id: plan
+    attributes:
+      label: Plan
+      description: The steps, in order. One or two lines is fine for a chore.
+      placeholder: |
+        1. Change the path in the README command.
+    validations:
+      required: true
+
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: Files and behavior the agent must not touch.
+      placeholder: |
+        - Don't change `src/train_mlp.py` itself.
+    validations:
+      required: true
+
+  - type: input
+    id: planning-model
+    attributes:
+      label: Planning model
+      description: Tool and model used to plan this issue. Write "None" if no AI was used.
+      placeholder: Claude Code, Opus 5.5
+    validations:
+      required: true
+
+  - type: textarea
+    id: planning-chat
+    attributes:
+      label: Planning chat
+      description: A link to the chat, or a short summary of the key prompts. Note any AI suggestion you changed or rejected, and why.
+      placeholder: |
+        - Asked Claude to find where the README and the runner disagree.
+    validations:
+      required: true
