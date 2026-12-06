@@ -175,7 +175,9 @@ output JSON.
 - Short, K. C. (2022). *Spatial wildfire occurrence data for the United States, 1992–2020
   [FPA_FOD_20221014]* (6th ed.). Forest Service Research Data Archive.
   <https://doi.org/10.2737/RDS-2013-0009.6>
-  (FPA FOD-Attributes builds on this database).
+  (FPA FOD-Attributes builds on this database). If the Forest Service site blocks the request,
+  the same edition is on Ag Data Commons:
+  <https://agdatacommons.nal.usda.gov/articles/dataset/Spatial_wildfire_occurrence_data_for_the_United_States_1992-2011_FPA_FOD_20130422_1st_edition/27005818/6>
 
 **Definitions**
 
