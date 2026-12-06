@@ -163,6 +163,7 @@ finding large ones. The code and results are kept for reference.
   Majority class, logistic regression and random forest for classification. Run
   `python -m src.train_baselines --output results/baselines.json`.
   [model_comparison.ipynb](notebooks/model_comparison.ipynb) compares them with the MLPs.
+- **SHAP** We used SHAP analysis to try and remove some of the features that were leading to the most incorrect predictions of large fires, including features like slope. However, we did not add this to the repo as it changed the accuracy by very little. We would continue SHAP analysis in a future version of this project. 
 
 These runs use three feature groups from `src/data.py`: weather, weather plus vegetation, and all
 features. They record the data hash, split, config, git commit and package versions in their
