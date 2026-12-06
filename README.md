@@ -13,6 +13,9 @@ Our main model is a **neural network (MLP)** built with TensorFlow/Keras. Logist
 random forest and gradient boosting serve as reference models. They see the same fires and
 features and face the same test.
 
+For a plain-language summary of the project, how it changed along the way and what we found,
+see [REPORT.md](REPORT.md).
+
 Data: the FPA FOD-Attributes wildfire records for California, 2016–2020 (43,561 fires). See
 [References](#references) for the data sources.
 
@@ -129,6 +132,7 @@ describes each column.
 
 | Path | What it holds |
 |---|---|
+| [REPORT.md](REPORT.md) | Project write-up: goals, how the approach changed, and findings |
 | [src/train_mlp_watchlist.py](src/train_mlp_watchlist.py) | Main model: tune and run the MLP watch list |
 | [src/rank_forward.py](src/rank_forward.py) | The 2020 daily replay and the daily top-10% review rule |
 | [src/rank_forward_baselines.py](src/rank_forward_baselines.py) | Reference models in the same replay |
